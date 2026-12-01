@@ -10,7 +10,7 @@ type Guide = {
 };
 export const guides: Record<string, Guide> = {
   'agendar-servicos-ago': {
-    channel: 'Portal Expresso', url: expresso,
+    channel: 'Portal Expresso', url: 'https://www.go.gov.br/servicos/servico/agendar-servicos-agendamento-goias-ago',
     result: 'Seu agendamento foi realizado. Leve ou consulte o comprovante quando precisar.',
     stages: [
       ['Entre no portal', 'Acesse o serviço no Portal Expresso e clique em ACESSAR.'],
@@ -35,7 +35,7 @@ export const guides: Record<string, Guide> = {
     ],
   },
   'alterar-senha-recadastramento': {
-    channel: 'Portal Expresso', url: expresso,
+    channel: 'Portal Expresso', url: 'https://www.recadastramento.go.gov.br/recad/login.xhtml',
     result: 'A senha alterada pode ser usada no Recadastramento Anual.',
     stages: [
       ['Entre no Portal', 'Acesse o Portal Expresso, escolha a forma de login (Servidor, ID Goiás ou gov.br) e entre no Portal do Servidor para acessar o serviço.'],
@@ -46,7 +46,7 @@ export const guides: Record<string, Guide> = {
     ],
   },
   'atualizar-comprasnet': {
-    channel: 'Portal Expresso e COMPRASNET',
+    channel: 'Portal Expresso e COMPRASNET', url: 'https://cadfor.sistemas.go.gov.br/default.asp',
     result: 'O Certificado de Registro Cadastral (CRC) homologado ou regular pode ser emitido pelo sistema.',
     stages: [
       ['Acesse o serviço', 'Acesse o Portal Expresso e selecione a opção para entrar no serviço de atualização cadastral.'],
@@ -57,7 +57,7 @@ export const guides: Record<string, Guide> = {
     ],
   },
   'atualizar-sislog': {
-    channel: 'Portal Expresso e SISLOG',
+    channel: 'Portal Expresso e SISLOG', url: 'https://sislog.go.gov.br/Fornecedor',
     result: 'O Certificado de Registro Cadastral (CRC) homologado ou regular pode ser emitido pelo sistema.',
     stages: [
       ['Acesse o serviço', 'Acesse o Portal Expresso e entre no serviço de atualização de dados do fornecedor.'],
@@ -68,7 +68,7 @@ export const guides: Record<string, Guide> = {
     ],
   },
   'cadastrar-usuario-externo-sei': {
-    channel: 'Portal Expresso, com uso complementar de SEI, e-mail, smartphone, atendimento presencial ou Correios conforme a modalidade escolhida.',
+    channel: 'Portal Expresso, com uso complementar de SEI, e-mail, smartphone, atendimento presencial ou Correios conforme a modalidade escolhida.', url: 'https://sei.goias.gov.br/como_se_cadastrar-externo.php',
     result: 'Com o cadastro de usuário externo concluído, você pode incluir e assinar documentos eletronicamente no SEI.',
     stages: [
       ['Acesse o serviço', 'Acesse o SEI pelo Portal Expresso e inicie o cadastro de usuário externo.'],
@@ -85,7 +85,7 @@ export const guides: Record<string, Guide> = {
     ],
   },
   'consultar-contracheque': {
-    channel: 'Portal Expresso', url: expresso,
+    channel: 'Portal Expresso', url: 'https://www.go.gov.br/servicos-digitais/sead/consultar-contracheque',
     result: 'O contracheque consultado pode ser visualizado, impresso ou baixado.',
     stages: [
       ['Acesse o Portal Expresso', 'Escolha sua forma de login (Servidor, ID Goiás ou gov.br), acesse o Portal do Servidor e selecione Consultar Contracheque.'],
@@ -114,7 +114,7 @@ export const guides: Record<string, Guide> = {
     ],
   },
   'ficha-financeira-anual': {
-    channel: 'Portal Expresso', url: expresso,
+    channel: 'Portal Expresso', url: 'https://www.go.gov.br/servicos-digitais/sead/consultar-ficha-financeira-anual/',
     result: 'A Ficha Financeira Anual consultada pode ser visualizada, impressa ou baixada.',
     stages: [
       ['Acesse o Portal Expresso', 'Clique em ENTRAR, escolha a forma de login (Servidor, ID Goiás ou gov.br), acesse o Portal do Servidor e selecione o serviço.'],
@@ -134,7 +134,7 @@ export const guides: Record<string, Guide> = {
     ],
   },
   'validar-contracheque': {
-    channel: 'Portal Expresso', url: 'https://www.go.gov.br',
+    channel: 'Portal Expresso', url: expresso,
     requirement: 'Tenha em mãos o contracheque do servidor público do Estado de Goiás.',
     result: 'O resultado da validação é apresentado na tela.',
     stages: [

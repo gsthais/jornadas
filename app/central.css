@@ -44,3 +44,12 @@ th,td{padding:.6rem;text-align:left;border-bottom:1px solid var(--border)}
 .compare pre{white-space:pre-wrap;overflow-wrap:anywhere}
 button:disabled{opacity:.55;cursor:default}
 .multiline{white-space:pre-line}
+body{background:#f2f6f7}
+.site-header .brand{text-decoration:none}
+.content>h1{font-size:clamp(2.1rem,6vw,4.4rem);letter-spacing:-.052em;max-width:20ch}
+.content>nav{margin-block:1.5rem}
+.panel{border-radius:1.25rem;box-shadow:0 14px 38px #142f3e0c}
+.steps li{background:#f4f8f7;border:1px solid var(--border);padding:1rem;border-radius:.85rem}
+.steps li:has(input:checked){background:#e7f7ef;border-color:#80b7a4}
+.steps meter,.reading-progress progress{accent-color:var(--green);width:min(100%,22rem)}
+.reading-progress{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;color:var(--green);font-weight:650}

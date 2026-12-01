@@ -53,3 +53,15 @@ test('verifica regras WCAG automatizáveis no catálogo e na jornada', async ({ 
     expect(results.violations.map(({ id, nodes }) => ({ id, nodes: nodes.map(({ target }) => target) }))).toEqual([]);
   }
 });
+
+test('expõe o canal oficial e desbloqueia a primeira conquista após a leitura', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.journey-card').filter({ has: page.getByRole('heading', { name: 'Consultar contracheque', exact: true }) });
+  await expect(card.getByRole('link', { name: 'Acessar serviço oficial' })).toHaveAttribute('href', /servicos-digitais\/sead\/consultar-contracheque$/);
+  await card.getByRole('link', { name: /Ver jornada/ }).click();
+  for (const box of await page.getByRole('checkbox', { name: /Marcar etapa/ }).all()) await box.check();
+  await expect(page.getByText('4 de 4 etapas lidas')).toBeVisible();
+  await page.goto('/#meu-progresso');
+  await expect(page.locator('#progress-count')).toHaveText('1 jornada lida');
+  await expect(page.getByText('Conquista desbloqueada', { exact: true })).toBeVisible();
+});

@@ -8,6 +8,7 @@
   <title>Jornadas do Usuário | Guia de Serviços</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="/central.css" />
   <script defer src="/busca.js"></script>
   <script defer src="/catalogo.js"></script>
 </head>
@@ -25,7 +26,7 @@
       <nav class="desktop-navigation" aria-label="Navegação principal">
         <a class="nav-link active" href="#inicio">Início</a>
         <a class="nav-link" href="#jornadas">Explorar jornadas</a>
-        <a class="nav-link" href="#como-usar">Como utilizar</a>
+        <a class="nav-link" href="#meu-progresso">Meu progresso</a>
         <a class="nav-link" href="/cartas-de-servicos">Cartas de serviços</a>
       </nav>
       <a class="header-external" href="https://www.go.gov.br/expresso" target="_blank" rel="noopener noreferrer">
@@ -38,9 +39,9 @@
     <div class="page-backdrop"></div>
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> CENTRAL DE ORIENTAÇÃO</p>
-        <h1 id="hero-title">Seu próximo passo<br /> começa <span class="title-highlight">aqui.</span></h1>
-        <p class="hero-description">Encontre orientações visuais e descomplicadas para acessar serviços públicos. Tudo organizado para você localizar, entender e realizar sua solicitação.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SERVIÇOS PÚBLICOS DE GOIÁS</p>
+        <h1 id="hero-title">Encontre o serviço.<br /><span class="title-highlight">Saiba como acessar.</span></h1>
+        <p class="hero-description">Pesquise um serviço, veja o passo a passo e siga para o canal oficial.</p>
         <div class="hero-search-wrap">
           <label class="search-field" for="hero-search">
             <span data-icon="search" aria-hidden="true"></span>
@@ -55,14 +56,24 @@
           </div>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-halo hero-halo-a"></div>
-        <div class="hero-halo hero-halo-b"></div>
-        <div class="hero-card hero-card-back"><img src="./assets/thumbs/consultar-contracheque.webp" alt="" /><div class="mini-card-caption"><span class="small-circle small-circle-green"></span><span>Serviços do servidor</span></div></div>
-        <div class="hero-card hero-card-front"><div class="art-card-label"><span class="small-circle small-circle-blue"></span> Passo a passo visual</div><img src="./assets/thumbs/agendar-servicos-ago.webp" alt="" /><div class="art-card-bottom"><span>Simples de encontrar.</span><span class="art-fake-button">↗</span></div></div>
-        <div class="float-pill"><span data-icon="check-circle"></span> Orientações em um só lugar</div>
-        <div class="dot-grid"></div>
+      <a class="hero-feature" href="/jornadas/agendar-servicos-ago">
+        <span class="feature-meta">Agendamento</span>
+        <img src="/assets/thumbs/agendar-servicos-ago.webp" width="960" height="540" alt="" />
+        <span class="feature-caption"><strong>Agendar serviços pelo AGO</strong><span data-icon="arrow-right"></span></span>
+      </a>
+    </section>
+
+    <section id="meu-progresso" class="progress-panel container" aria-labelledby="progress-title">
+      <div class="progress-intro">
+        <span class="progress-icon" data-icon="check-circle"></span>
+        <div><h2 id="progress-title">Meu progresso</h2><p>Marque as etapas que leu e desbloqueie conquistas neste navegador.</p></div>
+        <output id="progress-count" aria-live="polite">0 jornadas lidas</output>
       </div>
+      <ul class="milestones" id="milestones">
+        <li data-goal="1"><strong>Primeiros passos</strong><span>Leia 1 jornada</span></li>
+        <li data-goal="3"><strong>Explorador de serviços</strong><span>Leia 3 jornadas</span></li>
+        <li data-goal="6"><strong>Guia em dia</strong><span>Leia 6 jornadas</span></li>
+      </ul>
     </section>
 
     <section class="stats container" aria-label="Resumo do catálogo">

@@ -81,10 +81,12 @@ function card(j) {
       <div class="card-content"><div class="card-meta"><span>${esc(cat.nome)}</span><span class="meta-dot"></span><span class="step-meta">${j.passos} etapas</span></div>
       <h3>${esc(j.titulo)}</h3><p>${esc(j.descricao)}</p>
       <div class="card-actions"><a class="card-open" href="/jornadas/${j.id}">Ver jornada ${icon('arrow-right')}</a>${j.imagem ? `<button class="card-download" type="button" data-open="${j.id}" aria-label="Ampliar jornada: ${esc(j.titulo)}">${icon('eye')}</button><a class="card-download" title="Baixar: ${esc(j.titulo)}" aria-label="Baixar a jornada: ${esc(j.titulo)}" href="${j.imagem}" data-record-download="${j.id}" download>${icon('download')}</a>` : ""}</div>
+      ${j.servico ? `<a class="card-service" href="${esc(j.servico)}" data-record-service="${j.id}">${j.servico.endsWith('/expresso') ? 'Abrir Portal Expresso' : 'Acessar serviço oficial'} ${icon('external')}</a>` : ""}
       </div></article>`;
 }
 function render() {
   state.visible=getVisible();
+  renderProgress();
   buildCategories();
   $('journey-grid').innerHTML=state.visible.map(card).join('');
   $('journey-grid').hidden=state.visible.length===0;
@@ -146,13 +148,12 @@ function setZoom(value){state.zoom=Math.min(2.5,Math.max(.7,Math.round(value*10)
 
 putIcons();
 const catalogStatus = $('catalog-status');
-const originalJourneys = JORNADAS;
 async function loadCatalog() {
   try {
     const response = await fetch('/api/catalogo');
     if (!response.ok) throw new Error('Catálogo indisponível');
     const result = await response.json();
-    JORNADAS = result.fonte === 'supabase' ? result.jornadas : originalJourneys;
+    JORNADAS = result.jornadas;
     catalogStatus.textContent = '';
   } catch {
     JORNADAS = [];
@@ -248,4 +249,29 @@ $('journey-grid').addEventListener('click', event => {
 });
 $('viewer-download').addEventListener('click', () => {
   if (state.current) sendEvent('download', state.current);
+});
+
+function renderProgress() {
+  const complete = (read, prefix, start, count) => count > 0 &&
+    Array.from({ length: count }, (_, index) => prefix + '-' + (start + index)).every(id => read.includes(id));
+  const total = JORNADAS.filter(journey => {
+    try {
+      const read = JSON.parse(localStorage.getItem('jornadas-leitura-' + journey.id) || '[]');
+      if (!Array.isArray(read)) return false;
+      return complete(read, 'principal', 1, journey.etapasPrincipais)
+        || (complete(read, 'principal', 1, 2) && complete(read, 'alternativo', 3, journey.etapasAlternativas));
+    } catch { return false; }
+  }).length;
+  $('progress-count').textContent = total + (total === 1 ? ' jornada lida' : ' jornadas lidas');
+  document.querySelectorAll('#milestones [data-goal]').forEach(goal => {
+    const unlocked = total >= Number(goal.dataset.goal);
+    goal.dataset.unlocked = unlocked;
+    goal.querySelector('span').textContent = unlocked ? 'Conquista desbloqueada' : 'Leia ' + goal.dataset.goal + (goal.dataset.goal === '1' ? ' jornada' : ' jornadas');
+  });
+}
+window.addEventListener('storage', renderProgress);
+window.addEventListener('pageshow', renderProgress);
+$('journey-grid').addEventListener('click', event => {
+  const link = event.target.closest('[data-record-service]');
+  if (link) sendEvent('link_oficial', link.dataset.recordService);
 });
