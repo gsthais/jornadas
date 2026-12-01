@@ -1,0 +1,55 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from '@playwright/test';
+
+test('preserva catálogo, busca, favorito e visualização ampliada', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.journey-card')).toHaveCount(12);
+  const search = page.locator('#hero-search');
+  await search.fill('quero consultar férias');
+  await expect(page.locator('.journey-card')).toHaveCount(1);
+  await page.getByRole('button', { name: /Adicionar aos favoritos/ }).click();
+  await expect(page.getByRole('button', { name: /Remover dos favoritos/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: /Ampliar jornada/ }).click();
+  await expect(page.locator('#viewer-image')).toHaveJSProperty('complete', true);
+  await expect.poll(() => page.locator('#viewer-image').evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#viewer')).toBeHidden();
+  await page.getByRole('link', { name: /Ver jornada/ }).click();
+  await expect(page).toHaveURL('/jornadas/periodo-aquisitivo-ferias');
+  await expect(page.getByRole('button', { name: 'Favoritar' })).toHaveAttribute('aria-pressed','true');
+});
+
+test('preserva retorno de fluxo, progresso, zoom e download em viewport móvel', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/jornadas/agendar-servicos-ago');
+  await expect(page.getByRole('heading', { name:'Agendar serviços pelo AGO', level:1 })).toBeVisible();
+  await page.getByRole('link', { name:'Ir para a etapa 3' }).click();
+  await expect(page).toHaveURL(/#principal-3$/);
+  const read = page.getByRole('checkbox', { name:'Marcar etapa 3 como lida' });
+  await read.check();
+  await page.reload();
+  await expect(read).toBeChecked();
+  await page.getByRole('button', { name:'Aumentar zoom' }).click();
+  await expect(page.getByText('125%', { exact:true })).toBeVisible();
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('link', { name:'Baixar jornada' }).click();
+  expect((await downloadPromise).suggestedFilename()).toBe('agendar-servicos-ago.png');
+  expect(await page.locator('html').evaluate(root => root.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('trata rota inexistente e protege o painel e o relatório', async ({ page, request }) => {
+  expect((await page.goto('/jornadas/inexistente'))?.status()).toBe(404);
+  await page.goto('/admin');
+  await expect(page).toHaveURL('/admin/entrar');
+  await expect(page.getByRole('heading', { name: 'Área administrativa da GEMOP' })).toBeVisible();
+  expect((await request.get('/admin/relatorio')).status()).toBe(403);
+});
+
+test('verifica regras WCAG automatizáveis no catálogo e na jornada', async ({ page }) => {
+  for (const route of ['/', '/jornadas/cadastrar-usuario-externo-sei']) {
+    await page.goto(route);
+    if (route === '/') await expect(page.locator('.journey-card')).toHaveCount(12);
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+    expect(results.violations.map(({ id, nodes }) => ({ id, nodes: nodes.map(({ target }) => target) }))).toEqual([]);
+  }
+});
