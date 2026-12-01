@@ -1,0 +1,238 @@
+{
+  "categorias": [
+    {
+      "id": "todas",
+      "nome": "Todas as jornadas",
+      "curto": "Todas",
+      "icone": "grid"
+    },
+    {
+      "id": "servidor",
+      "nome": "Vida funcional",
+      "curto": "Vida funcional",
+      "icone": "users"
+    },
+    {
+      "id": "sei",
+      "nome": "Processos e SEI",
+      "curto": "SEI",
+      "icone": "folder"
+    },
+    {
+      "id": "fornecedores",
+      "nome": "Fornecedores",
+      "curto": "Fornecedores",
+      "icone": "briefcase"
+    },
+    {
+      "id": "agendamentos",
+      "nome": "Agendamentos",
+      "curto": "Agendamentos",
+      "icone": "calendar"
+    },
+    {
+      "id": "validacao",
+      "nome": "Validação",
+      "curto": "Validação",
+      "icone": "shield-check"
+    }
+  ],
+  "jornadas": [
+    {
+      "id": "consultar-contracheque",
+      "titulo": "Consultar contracheque",
+      "categoria": "servidor",
+      "descricao": "Saiba como consultar, visualizar e baixar seu contracheque no Portal Expresso.",
+      "passos": 4,
+      "tags": [
+        "salário",
+        "holerite",
+        "servidor",
+        "folha de pagamento",
+        "portal expresso"
+      ],
+      "destaque": 1,
+      "imagem": "/assets/jornadas/consultar-contracheque.png",
+      "miniatura": "/assets/thumbs/consultar-contracheque.webp"
+    },
+    {
+      "id": "dados-pessoais-funcionais",
+      "titulo": "Consultar dados pessoais e funcionais",
+      "categoria": "servidor",
+      "descricao": "Acesse suas informações cadastrais e funcionais como servidor público.",
+      "passos": 4,
+      "tags": [
+        "cadastro",
+        "dados pessoais",
+        "recursos humanos",
+        "servidor"
+      ],
+      "destaque": 3,
+      "imagem": "/assets/jornadas/dados-pessoais-funcionais.png",
+      "miniatura": "/assets/thumbs/dados-pessoais-funcionais.webp"
+    },
+    {
+      "id": "ficha-financeira-anual",
+      "titulo": "Consultar ficha financeira anual",
+      "categoria": "servidor",
+      "descricao": "Consulte a ficha financeira anual pelo período desejado, com opção de download.",
+      "passos": 4,
+      "tags": [
+        "remuneração",
+        "ano",
+        "financeiro",
+        "servidor"
+      ],
+      "destaque": 4,
+      "imagem": "/assets/jornadas/ficha-financeira-anual.png",
+      "miniatura": "/assets/thumbs/ficha-financeira-anual.webp"
+    },
+    {
+      "id": "periodo-aquisitivo-ferias",
+      "titulo": "Consultar período aquisitivo de férias",
+      "categoria": "servidor",
+      "descricao": "Veja os períodos aquisitivos de férias associados aos seus vínculos ativos.",
+      "passos": 4,
+      "tags": [
+        "férias",
+        "licença",
+        "servidor",
+        "período aquisitivo"
+      ],
+      "destaque": 5,
+      "imagem": "/assets/jornadas/periodo-aquisitivo-ferias.png",
+      "miniatura": "/assets/thumbs/periodo-aquisitivo-ferias.webp"
+    },
+    {
+      "id": "consultar-processo-sei",
+      "titulo": "Consultar processo no SEI",
+      "categoria": "sei",
+      "descricao": "Pesquise processos e visualize informações na consulta pública do SEI.",
+      "passos": 3,
+      "tags": [
+        "sistema eletrônico de informações",
+        "processo eletrônico",
+        "consulta pública",
+        "documento"
+      ],
+      "destaque": 6,
+      "imagem": "/assets/jornadas/consultar-processo-sei.png",
+      "miniatura": "/assets/thumbs/consultar-processo-sei.webp"
+    },
+    {
+      "id": "validar-contracheque",
+      "titulo": "Validar contracheque",
+      "categoria": "validacao",
+      "descricao": "Confira a autenticidade de um contracheque usando código ou QR Code.",
+      "passos": 4,
+      "tags": [
+        "autenticidade",
+        "verificar",
+        "código validador",
+        "qr code",
+        "folha"
+      ],
+      "destaque": 8,
+      "imagem": "/assets/jornadas/validar-contracheque.png",
+      "miniatura": "/assets/thumbs/validar-contracheque.webp"
+    },
+    {
+      "id": "alterar-senha-recadastramento",
+      "titulo": "Alterar senha do recadastramento anual",
+      "categoria": "servidor",
+      "descricao": "Aprenda a alterar ou recuperar a senha usada no recadastramento anual.",
+      "passos": 5,
+      "tags": [
+        "recadastro",
+        "acesso",
+        "senha",
+        "esqueci minha senha",
+        "servidor"
+      ],
+      "destaque": 9,
+      "imagem": "/assets/jornadas/alterar-senha-recadastramento.png",
+      "miniatura": "/assets/thumbs/alterar-senha-recadastramento.webp"
+    },
+    {
+      "id": "atualizar-comprasnet",
+      "titulo": "Atualizar cadastro no COMPRASNET",
+      "categoria": "fornecedores",
+      "descricao": "Atualize os documentos cadastrais e emita o CRC no COMPRASNET.",
+      "passos": 5,
+      "tags": [
+        "fornecedor",
+        "certificado de registro cadastral",
+        "crc",
+        "compras"
+      ],
+      "destaque": 10,
+      "imagem": "/assets/jornadas/atualizar-comprasnet.png",
+      "miniatura": "/assets/thumbs/atualizar-comprasnet.webp"
+    },
+    {
+      "id": "atualizar-sislog",
+      "titulo": "Atualizar dados no SISLOG",
+      "categoria": "fornecedores",
+      "descricao": "Envie documentos, atualize dados de fornecedor e emita o CRC pelo SISLOG.",
+      "passos": 5,
+      "tags": [
+        "fornecedor",
+        "certificado de registro cadastral",
+        "crc",
+        "sistema de fornecedores"
+      ],
+      "destaque": 11,
+      "imagem": "/assets/jornadas/atualizar-sislog.png",
+      "miniatura": "/assets/thumbs/atualizar-sislog.webp"
+    },
+    {
+      "id": "cadastrar-usuario-externo-sei",
+      "titulo": "Cadastrar usuário externo do SEI",
+      "categoria": "sei",
+      "descricao": "Veja as opções de cadastro para incluir ou assinar documentos no SEI.",
+      "passos": 7,
+      "tags": [
+        "usuário externo",
+        "gov.br",
+        "assinatura",
+        "documentação",
+        "cadastro"
+      ],
+      "destaque": 7,
+      "imagem": "/assets/jornadas/cadastrar-usuario-externo-sei.png",
+      "miniatura": "/assets/thumbs/cadastrar-usuario-externo-sei.webp"
+    },
+    {
+      "id": "agendar-vapt-vupt",
+      "titulo": "Agendar atendimento no Vapt Vupt",
+      "categoria": "agendamentos",
+      "descricao": "Escolha serviço, local, data e horário para atendimento presencial.",
+      "passos": 6,
+      "tags": [
+        "atendimento presencial",
+        "vapt vupt",
+        "agendar",
+        "agenda"
+      ],
+      "destaque": 2,
+      "imagem": "/assets/jornadas/agendar-vapt-vupt.png",
+      "miniatura": "/assets/thumbs/agendar-vapt-vupt.webp"
+    },
+    {
+      "id": "agendar-servicos-ago",
+      "titulo": "Agendar serviços pelo AGO",
+      "categoria": "agendamentos",
+      "descricao": "Realize seu agendamento, confira os dados e salve o comprovante.",
+      "passos": 7,
+      "tags": [
+        "agendamento goiás",
+        "atendimento",
+        "agenda",
+        "comprovante"
+      ],
+      "destaque": 12,
+      "imagem": "/assets/jornadas/agendar-servicos-ago.png",
+      "miniatura": "/assets/thumbs/agendar-servicos-ago.webp"
+    }
+  ]
+}

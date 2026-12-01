@@ -12,7 +12,7 @@ const CATEGORIAS = [
   { id: 'agendamentos', nome: 'Agendamentos', curto: 'Agendamentos', icone: 'calendar' },
   { id: 'validacao', nome: 'Validação', curto: 'Validação', icone: 'shield-check' }
 ];
-const JORNADAS = [
+let JORNADAS = [
   { id:'consultar-contracheque', titulo:'Consultar contracheque', categoria:'servidor', descricao:'Saiba como consultar, visualizar e baixar seu contracheque no Portal Expresso.', passos:4, tags:['salário','holerite','servidor','folha de pagamento','portal expresso'], destaque:1 },
   { id:'dados-pessoais-funcionais', titulo:'Consultar dados pessoais e funcionais', categoria:'servidor', descricao:'Acesse suas informações cadastrais e funcionais como servidor público.', passos:4, tags:['cadastro','dados pessoais','recursos humanos','servidor'], destaque:3 },
   { id:'ficha-financeira-anual', titulo:'Consultar ficha financeira anual', categoria:'servidor', descricao:'Consulte a ficha financeira anual pelo período desejado, com opção de download.', passos:4, tags:['remuneração','ano','financeiro','servidor'], destaque:4 },
@@ -71,21 +71,16 @@ function buildCategories() {
   $('category-chips').innerHTML=CATEGORIAS.map(c=>`<button type="button" class="category-chip ${c.id===state.category?'selected':''}" data-category="${c.id}" aria-pressed="${c.id===state.category}">${esc(c.curto)}</button>`).join('')+`<button type="button" class="category-chip ${state.category==='favoritos'?'selected':''}" data-category="favoritos" aria-pressed="${state.category==='favoritos'}">${icon('heart')} Favoritos</button>`;
 }
 function getVisible() {
-  const term=normalized(state.query);
-  let arr=JORNADAS.filter(j=>(state.category==='todas'||(state.category==='favoritos'&&favorites.has(j.id))||j.categoria===state.category)&&(!term||normalized([j.titulo,j.descricao,categoryFor(j.categoria).nome,...j.tags].join(' ')).includes(term)));
-  if(state.sort==='az')arr.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-BR'));
-  else if(state.sort==='category')arr.sort((a,b)=>categoryFor(a.categoria).nome.localeCompare(categoryFor(b.categoria).nome,'pt-BR')||a.titulo.localeCompare(b.titulo,'pt-BR'));
-  else arr.sort((a,b)=>a.destaque-b.destaque);
-  return arr;
+  return CatalogSearch.search(JORNADAS, state, favorites, categoryFor);
 }
 function card(j) {
   const cat=categoryFor(j.categoria); const fav=favorites.has(j.id);
   return `<article class="journey-card">
-      <div class="card-visual"><img src="${j.miniatura}" loading="lazy" alt="Prévia da jornada: ${esc(j.titulo)}" />
-        <button type="button" class="card-fav ${fav?'is-favorite':''}" data-favorite="${j.id}" aria-label="${fav?'Remover dos favoritos':'Adicionar aos favoritos'}: ${esc(j.titulo)}" title="${fav?'Remover dos favoritos':'Adicionar aos favoritos'}">${icon('heart')}</button></div>
+      <div class="card-visual">${j.miniatura ? `<img src="${esc(j.miniatura)}" loading="lazy" alt="" />` : ""}
+        <button type="button" class="card-fav ${fav?'is-favorite':''}" data-favorite="${j.id}" aria-pressed="${fav}" aria-label="${fav?'Remover dos favoritos':'Adicionar aos favoritos'}: ${esc(j.titulo)}" title="${fav?'Remover dos favoritos':'Adicionar aos favoritos'}">${icon('heart')}</button></div>
       <div class="card-content"><div class="card-meta"><span>${esc(cat.nome)}</span><span class="meta-dot"></span><span class="step-meta">${j.passos} etapas</span></div>
       <h3>${esc(j.titulo)}</h3><p>${esc(j.descricao)}</p>
-      <div class="card-actions"><button type="button" class="card-open" data-open="${j.id}">Visualizar jornada ${icon('arrow-right')}</button><a class="card-download" title="Baixar: ${esc(j.titulo)}" aria-label="Baixar a jornada: ${esc(j.titulo)}" href="${j.imagem}" download="${j.id}.png">${icon('download')}</a></div>
+      <div class="card-actions"><a class="card-open" href="/jornadas/${j.id}">Ver jornada ${icon('arrow-right')}</a>${j.imagem ? `<button class="card-download" type="button" data-open="${j.id}" aria-label="Ampliar jornada: ${esc(j.titulo)}">${icon('eye')}</button><a class="card-download" title="Baixar: ${esc(j.titulo)}" aria-label="Baixar a jornada: ${esc(j.titulo)}" href="${j.imagem}" data-record-download="${j.id}" download>${icon('download')}</a>` : ""}</div>
       </div></article>`;
 }
 function render() {
@@ -100,8 +95,12 @@ function render() {
   $('active-query').hidden=!hasQuery;
   if(hasQuery)$('active-query').innerHTML=`Mostrando resultados para <strong>“${esc(state.query)}”</strong> <button id="clear-query" type="button">Limpar busca</button>`;
 }
-function changeCategory(category) {state.category=category;render();}
-function clearFilters(){state.category='todas';state.query='';$('hero-search').value='';render();}
+function changeCategory(category) {
+  state.category=category;
+  render();
+  document.querySelector(`[data-category="${category}"]`)?.focus();
+}
+function clearFilters(){state.category='todas';state.need='';$('need-select').value='';state.query='';$('hero-search').value='';render();}
 function toast(message){const t=$('toast');t.textContent=message;t.hidden=false;clearTimeout(toast._timer);toast._timer=setTimeout(()=>t.hidden=true,2500);}
 function toggleFavorite(id) {
   if(favorites.has(id)){favorites.delete(id);toast('Removido dos favoritos');}else{favorites.add(id);toast('Adicionado aos favoritos');}
@@ -109,14 +108,14 @@ function toggleFavorite(id) {
   render();
 }
 function openViewer(id) {
-  const j=JORNADAS.find(x=>x.id===id);if(!j)return;
+  const j=JORNADAS.find(x=>x.id===id);if(!j?.imagem)return;
   previousFocus=document.activeElement;
   state.current=id;state.zoom=1;
   const v=$('viewer');v.hidden=false;document.body.classList.add('modal-open');
   updateViewer();$('viewer-close').focus();
 }
 function updateViewer(){
-  const j=JORNADAS.find(x=>x.id===state.current); if(!j)return;
+  const j=JORNADAS.find(x=>x.id===state.current); if(!j?.imagem)return;
   $('viewer-title').textContent=j.titulo;
   $('viewer-category').textContent=categoryFor(j.categoria).nome;
   $('viewer-description').textContent=j.descricao;
@@ -125,10 +124,10 @@ function updateViewer(){
   $('viewer-download').href=j.imagem;
   $('viewer-download').download=`${j.id}.png`;
   $('viewer-open').href=j.imagem;
-  const currentIndex=state.visible.findIndex(x=>x.id===j.id);
-  $('viewer-position').textContent=`${currentIndex+1} de ${state.visible.length}`;
-  $('viewer-prev').disabled=state.visible.length<2;
-  $('viewer-next').disabled=state.visible.length<2;
+  const currentIndex=state.visible.filter(item=>item.imagem).findIndex(x=>x.id===j.id);
+  $('viewer-position').textContent=`${currentIndex+1} de ${state.visible.filter(item=>item.imagem).length}`;
+  $('viewer-prev').disabled=state.visible.filter(item=>item.imagem).length<2;
+  $('viewer-next').disabled=state.visible.filter(item=>item.imagem).length<2;
   $('viewer-image-wrap').scrollTo(0,0);
   setZoom(1);
 }
@@ -136,18 +135,42 @@ function closeViewer(){
   $('viewer').hidden=true;document.body.classList.remove('modal-open');state.current=null;
   if(previousFocus&&previousFocus.isConnected)previousFocus.focus();
 }
-function moveViewer(dir){const i=state.visible.findIndex(x=>x.id===state.current);if(i===-1||state.visible.length<2)return;state.current=state.visible[(i+dir+state.visible.length)%state.visible.length].id;updateViewer();}
+function moveViewer(dir) {
+  const images = state.visible.filter(item => item.imagem);
+  const index = images.findIndex(item => item.id === state.current);
+  if (index < 0 || images.length < 2) return;
+  state.current = images[(index + dir + images.length) % images.length].id;
+  updateViewer();
+}
 function setZoom(value){state.zoom=Math.min(2.5,Math.max(.7,Math.round(value*10)/10));$('viewer-image').style.width=(state.zoom*100)+'%';$('zoom-level').textContent=Math.round(state.zoom*100)+'%';}
 
 putIcons();
-$('total-count').textContent=JORNADAS.length;
+const catalogStatus = $('catalog-status');
+const originalJourneys = JORNADAS;
+async function loadCatalog() {
+  try {
+    const response = await fetch('/api/catalogo');
+    if (!response.ok) throw new Error('Catálogo indisponível');
+    const result = await response.json();
+    JORNADAS = result.fonte === 'supabase' ? result.jornadas : originalJourneys;
+    catalogStatus.textContent = '';
+  } catch {
+    JORNADAS = [];
+    catalogStatus.textContent = 'Não foi possível carregar as jornadas. Recarregue a página para tentar novamente.';
+  }
+  $('total-count').textContent = JORNADAS.length;
+  render();
+  updateSuggestions();
+}
+loadCatalog();
 $('category-count').textContent=CATEGORIAS.length-1;
+JORNADAS = [];
 render();
 $('hero-search').addEventListener('input',e=>{state.query=e.target.value;render();});
 $('sort-select').addEventListener('change',e=>{state.sort=e.target.value;render();});
 $('category-chips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category);});
 $('sidebar-categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category);});
-$('journey-grid').addEventListener('click',e=>{const fav=e.target.closest('[data-favorite]');if(fav){toggleFavorite(fav.dataset.favorite);return;}const open=e.target.closest('[data-open]');if(open)openViewer(open.dataset.open);});
+$('journey-grid').addEventListener('click',e=>{const fav=e.target.closest('[data-favorite]');if(fav){const id=fav.dataset.favorite;toggleFavorite(id);document.querySelector(`[data-favorite="${id}"]`)?.focus();return;}const open=e.target.closest('[data-open]');if(open)openViewer(open.dataset.open);});
 document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{state.query=b.dataset.query;$('hero-search').value=state.query;state.category='todas';render();$('jornadas').scrollIntoView({behavior:'smooth'});}));
 $('clear-sidebar').addEventListener('click',()=>clearFilters());
 $('clear-empty').addEventListener('click',()=>clearFilters());
@@ -172,4 +195,57 @@ document.addEventListener('keydown',e=>{
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  }
+});
+
+const historyKey = 'jornadas-buscas';
+function historyEntries() {
+  try {
+    const entries = JSON.parse(localStorage.getItem(historyKey) || '[]');
+    return Array.isArray(entries) ? entries.filter(item => typeof item === 'string') : [];
+  } catch { return []; }
+}
+function updateSuggestions() {
+  const suggestions = state.query.trim()
+    ? state.visible.slice(0, 5).map(journey => journey.titulo)
+    : historyEntries();
+  $('search-suggestions').replaceChildren(...suggestions.map(label => new Option(label)));
+}
+$('hero-search').setAttribute('list', 'search-suggestions');
+$('hero-search').addEventListener('input', updateSuggestions);
+$('hero-search').addEventListener('keydown', event => {
+  if (event.key !== 'Enter') return;
+  event.preventDefault();
+  const query = state.query.trim().slice(0, 100);
+  if (query) {
+    try {
+      localStorage.setItem(historyKey, JSON.stringify([query, ...historyEntries().filter(value => value !== query)].slice(0, 5)));
+    } catch {}
+  }
+  if (query) sendEvent(state.visible.length ? 'busca' : 'busca_sem_resultados');
+  $('jornadas').focus();
+});
+$('clear-history').addEventListener('click', () => {
+  try { localStorage.removeItem(historyKey); } catch {}
+  updateSuggestions();
+  $('toast').hidden = false;
+  toast('Histórico de busca limpo');
+});
+$('need-select').addEventListener('change', event => {
+  state.need = event.target.value;
+  render();
+});
+for (const [id, need] of Object.entries(CatalogSearch.needs)) {
+  $('need-select').add(new Option(need.label, id));
+}
+updateSuggestions();
+
+function sendEvent(event, slug) {
+  fetch('/api/eventos', { method:'POST', body:JSON.stringify({event,slug}), keepalive:true }).catch(() => {});
+}
+$('journey-grid').addEventListener('click', event => {
+  const link = event.target.closest('[data-record-download]');
+  if (link) sendEvent('download', link.dataset.recordDownload);
+});
+$('viewer-download').addEventListener('click', () => {
+  if (state.current) sendEvent('download', state.current);
 });

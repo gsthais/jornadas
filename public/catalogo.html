@@ -8,14 +8,15 @@
   <title>Jornadas do Usuário | Guia de Serviços</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
-  <script defer src="./app.js"></script>
+  <script defer src="/busca.js"></script>
+  <script defer src="/catalogo.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#jornadas">Ir para as jornadas</a>
 
   <header class="site-header">
     <div class="header-inner container">
-      <a class="brand" href="#inicio" aria-label="Guia de Serviços, voltar ao início">
+      <a class="brand" href="#inicio" aria-label="Guia de Serviços Jornadas do Usuário • Goiás, voltar ao início">
         <span class="brand-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none"><path d="M9 24c0-8.3 6.7-15 15-15 8.3 0 15 6.7 15 15 0 8.3-6.7 15-15 15C15.7 39 9 32.3 9 24Z" stroke="currentColor" stroke-width="3"/><path d="m16 24 5.6 5.6L33 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
@@ -25,6 +26,7 @@
         <a class="nav-link active" href="#inicio">Início</a>
         <a class="nav-link" href="#jornadas">Explorar jornadas</a>
         <a class="nav-link" href="#como-usar">Como utilizar</a>
+        <a class="nav-link" href="/cartas-de-servicos">Cartas de serviços</a>
       </nav>
       <a class="header-external" href="https://www.go.gov.br/expresso" target="_blank" rel="noopener noreferrer">
         Portal Expresso <span data-icon="external" aria-hidden="true"></span>
@@ -42,7 +44,7 @@
         <div class="hero-search-wrap">
           <label class="search-field" for="hero-search">
             <span data-icon="search" aria-hidden="true"></span>
-            <input id="hero-search" type="search" autocomplete="off" placeholder="Qual serviço você está procurando?" aria-label="Buscar jornadas por nome, categoria ou palavra-chave" />
+            <input id="hero-search" type="search" autocomplete="off" placeholder="Qual serviço você está procurando?" aria-label="Buscar jornadas por nome, categoria ou palavra-chave" /><datalist id="search-suggestions"></datalist>
             <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
           </label>
           <div class="quick-searches" aria-label="Buscas sugeridas">
@@ -71,7 +73,7 @@
       <div class="stat"><span class="stat-icon peach" data-icon="eye"></span><div><strong>Visual</strong><span>instruções passo a passo</span></div></div>
     </section>
 
-    <section id="jornadas" class="explore container" aria-labelledby="explore-heading">
+    <section id="jornadas" tabindex="-1" class="explore container" aria-labelledby="explore-heading">
       <div class="section-heading">
         <div><p class="eyebrow eyebrow-dark">EXPLORE O CATÁLOGO</p><h2 id="explore-heading">Jornadas disponíveis<span class="heading-dot">.</span></h2><p>Escolha o assunto e veja como realizar cada serviço.</p></div>
         <div class="count-chip"><span data-icon="book-open" aria-hidden="true"></span><strong id="result-count">12</strong> <span id="result-unit">jornadas</span></div>
@@ -94,10 +96,13 @@
         <div class="catalog-content">
           <div class="catalog-toolbar">
             <div id="category-chips" class="category-chips" aria-label="Categorias"></div>
-            <div class="sort-control"><label for="sort-select">Ordenar:</label><select id="sort-select" aria-label="Ordenar jornadas"><option value="featured">Em destaque</option><option value="az">A–Z</option><option value="category">Por categoria</option></select></div>
+            <div class="sort-control"><label for="sort-select">Ordenar:</label><select id="sort-select" aria-label="Ordenar jornadas"><option value="featured">Em destaque</option><option value="az">A–Z</option><option value="category">Por categoria</option></select>
+          <label for="need-select">Necessidade</label>
+          <select id="need-select"><option value="">Todas</option></select>
+          <button type="button" id="clear-history">Limpar histórico de busca</button></div>
           </div>
           <div id="active-query" class="active-query" hidden></div>
-          <div class="card-grid" id="journey-grid" aria-live="polite"></div>
+          <p id="catalog-status" role="status">Carregando jornadas…</p><div class="card-grid" id="journey-grid" aria-live="polite"></div>
           <div id="empty-state" class="empty-state" hidden>
             <span class="empty-icon" data-icon="search"></span>
             <h3>Nenhuma jornada encontrada</h3><p>Não encontramos resultados para sua busca. Experimente outro termo ou explore todas as categorias.</p>
