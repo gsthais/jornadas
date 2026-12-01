@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f9fb" />
+  <meta name="description" content="Jornadas do usuário: orientações visuais, passo a passo, para acessar serviços públicos do Estado de Goiás." />
+  <title>Jornadas do Usuário | Guia de Serviços</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#jornadas">Ir para as jornadas</a>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#inicio" aria-label="Guia de Serviços, voltar ao início">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M9 24c0-8.3 6.7-15 15-15 8.3 0 15 6.7 15 15 0 8.3-6.7 15-15 15C15.7 39 9 32.3 9 24Z" stroke="currentColor" stroke-width="3"/><path d="m16 24 5.6 5.6L33 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>Guia de Serviços</strong><small>Jornadas do Usuário • Goiás</small></span>
+      </a>
+      <nav class="desktop-navigation" aria-label="Navegação principal">
+        <a class="nav-link active" href="#inicio">Início</a>
+        <a class="nav-link" href="#jornadas">Explorar jornadas</a>
+        <a class="nav-link" href="#como-usar">Como utilizar</a>
+      </nav>
+      <a class="header-external" href="https://www.go.gov.br/expresso" target="_blank" rel="noopener noreferrer">
+        Portal Expresso <span data-icon="external" aria-hidden="true"></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="page-backdrop"></div>
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> CENTRAL DE ORIENTAÇÃO</p>
+        <h1 id="hero-title">Seu próximo passo<br /> começa <span class="title-highlight">aqui.</span></h1>
+        <p class="hero-description">Encontre orientações visuais e descomplicadas para acessar serviços públicos. Tudo organizado para você localizar, entender e realizar sua solicitação.</p>
+        <div class="hero-search-wrap">
+          <label class="search-field" for="hero-search">
+            <span data-icon="search" aria-hidden="true"></span>
+            <input id="hero-search" type="search" autocomplete="off" placeholder="Qual serviço você está procurando?" aria-label="Buscar jornadas por nome, categoria ou palavra-chave" />
+            <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+          </label>
+          <div class="quick-searches" aria-label="Buscas sugeridas">
+            <span>Buscas rápidas:</span>
+            <button data-query="Contracheque">Contracheque</button>
+            <button data-query="SEI">SEI</button>
+            <button data-query="Agendamento">Agendamento</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-halo hero-halo-a"></div>
+        <div class="hero-halo hero-halo-b"></div>
+        <div class="hero-card hero-card-back"><img src="./assets/thumbs/consultar-contracheque.webp" alt="" /><div class="mini-card-caption"><span class="small-circle small-circle-green"></span><span>Serviços do servidor</span></div></div>
+        <div class="hero-card hero-card-front"><div class="art-card-label"><span class="small-circle small-circle-blue"></span> Passo a passo visual</div><img src="./assets/thumbs/agendar-servicos-ago.webp" alt="" /><div class="art-card-bottom"><span>Simples de encontrar.</span><span class="art-fake-button">↗</span></div></div>
+        <div class="float-pill"><span data-icon="check-circle"></span> Orientações em um só lugar</div>
+        <div class="dot-grid"></div>
+      </div>
+    </section>
+
+    <section class="stats container" aria-label="Resumo do catálogo">
+      <div class="stat"><span class="stat-icon mint" data-icon="layers"></span><div><strong id="total-count">12</strong><span>jornadas disponíveis</span></div></div>
+      <span class="stat-divider"></span>
+      <div class="stat"><span class="stat-icon blue" data-icon="grid"></span><div><strong id="category-count">5</strong><span>categorias para explorar</span></div></div>
+      <span class="stat-divider"></span>
+      <div class="stat"><span class="stat-icon peach" data-icon="eye"></span><div><strong>Visual</strong><span>instruções passo a passo</span></div></div>
+    </section>
+
+    <section id="jornadas" class="explore container" aria-labelledby="explore-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow eyebrow-dark">EXPLORE O CATÁLOGO</p><h2 id="explore-heading">Jornadas disponíveis<span class="heading-dot">.</span></h2><p>Escolha o assunto e veja como realizar cada serviço.</p></div>
+        <div class="count-chip"><span data-icon="book-open" aria-hidden="true"></span><strong id="result-count">12</strong> <span id="result-unit">jornadas</span></div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="sidebar" aria-label="Filtros de jornadas">
+          <div class="filter-panel">
+            <div class="sidebar-head"><span data-icon="sliders"></span><strong>Filtrar por assunto</strong></div>
+            <div id="sidebar-categories" class="sidebar-categories"></div>
+          </div>
+          <div class="help-panel">
+            <span class="help-symbol" data-icon="lightbulb"></span>
+            <h3>Não sabe por onde começar?</h3>
+            <p>Digite o nome do serviço ou escolha uma categoria para encontrar a jornada certa.</p>
+            <button id="clear-sidebar" class="text-button">Ver todas as jornadas <span data-icon="arrow-right"></span></button>
+          </div>
+        </aside>
+
+        <div class="catalog-content">
+          <div class="catalog-toolbar">
+            <div id="category-chips" class="category-chips" aria-label="Categorias"></div>
+            <div class="sort-control"><label for="sort-select">Ordenar:</label><select id="sort-select" aria-label="Ordenar jornadas"><option value="featured">Em destaque</option><option value="az">A–Z</option><option value="category">Por categoria</option></select></div>
+          </div>
+          <div id="active-query" class="active-query" hidden></div>
+          <div class="card-grid" id="journey-grid" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon" data-icon="search"></span>
+            <h3>Nenhuma jornada encontrada</h3><p>Não encontramos resultados para sua busca. Experimente outro termo ou explore todas as categorias.</p>
+            <button id="clear-empty" class="primary-button">Limpar filtros <span data-icon="arrow-right"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-usar" class="how-section container" aria-labelledby="how-heading">
+      <div class="how-heading"><p class="eyebrow eyebrow-dark">É SIMPLES ASSIM</p><h2 id="how-heading">Como utilizar este guia?</h2><p>Da busca ao serviço em poucos passos.</p></div>
+      <div class="how-cards">
+        <article><div class="how-icon" data-icon="search"></div><span>01</span><h3>Encontre</h3><p>Busque pelo serviço ou navegue pelas categorias disponíveis.</p></article>
+        <article><div class="how-icon" data-icon="eye"></div><span>02</span><h3>Visualize</h3><p>Abra a jornada e amplie a imagem para acompanhar cada etapa.</p></article>
+        <article><div class="how-icon" data-icon="download"></div><span>03</span><h3>Salve</h3><p>Baixe a jornada completa para consultar quando precisar.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="footer-mark" data-icon="check-circle"></span><div><strong>Guia de Serviços</strong><span>Jornadas do Usuário • Goiás</span></div></div>
+      <p>Catálogo informativo. Para realizar os serviços, acesse os canais oficiais indicados em cada jornada.</p>
+      <a href="#inicio">Voltar ao topo <span data-icon="arrow-up"></span></a>
+    </div>
+  </footer>
+
+  <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="viewer-backdrop" data-close="true"></div>
+    <div class="viewer-dialog">
+      <div class="viewer-topbar"><div class="viewer-title-area"><span id="viewer-category" class="viewer-category"></span><h2 id="viewer-title"></h2><p id="viewer-description"></p></div><button id="viewer-close" class="icon-button viewer-close" aria-label="Fechar visualização" title="Fechar (Esc)"><span data-icon="x"></span></button></div>
+      <div class="viewer-image-wrap" id="viewer-image-wrap"><img id="viewer-image" alt="" draggable="false" /></div>
+      <div class="viewer-footer"><div class="viewer-navigation"><button id="viewer-prev" class="icon-button" aria-label="Jornada anterior" title="Anterior (seta esquerda)"><span data-icon="chevron-left"></span></button><span id="viewer-position" aria-live="polite"></span><button id="viewer-next" class="icon-button" aria-label="Próxima jornada" title="Próxima (seta direita)"><span data-icon="chevron-right"></span></button></div><div class="viewer-actions"><div class="zoom-control" aria-label="Controle de zoom"><button id="zoom-out" aria-label="Diminuir zoom" title="Diminuir zoom"><span data-icon="minus"></span></button><span id="zoom-level">100%</span><button id="zoom-in" aria-label="Aumentar zoom" title="Aumentar zoom"><span data-icon="plus"></span></button></div><a id="viewer-open" class="outline-button" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span> Abrir imagem</a><a id="viewer-download" class="primary-button" download><span data-icon="download"></span> Baixar jornada</a></div></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
