@@ -95,10 +95,10 @@ function render() {
   $('active-query').hidden=!hasQuery;
   if(hasQuery)$('active-query').innerHTML=`Mostrando resultados para <strong>“${esc(state.query)}”</strong> <button id="clear-query" type="button">Limpar busca</button>`;
 }
-function changeCategory(category) {
+function changeCategory(category, container) {
   state.category=category;
   render();
-  document.querySelector(`[data-category="${category}"]`)?.focus();
+  container.querySelector(`[data-category="${category}"]`)?.focus();
 }
 function clearFilters(){state.category='todas';state.need='';$('need-select').value='';state.query='';$('hero-search').value='';render();}
 function toast(message){const t=$('toast');t.textContent=message;t.hidden=false;clearTimeout(toast._timer);toast._timer=setTimeout(()=>t.hidden=true,2500);}
@@ -168,8 +168,8 @@ JORNADAS = [];
 render();
 $('hero-search').addEventListener('input',e=>{state.query=e.target.value;render();});
 $('sort-select').addEventListener('change',e=>{state.sort=e.target.value;render();});
-$('category-chips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category);});
-$('sidebar-categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category);});
+$('category-chips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category, e.currentTarget);});
+$('sidebar-categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category, e.currentTarget);});
 $('journey-grid').addEventListener('click',e=>{const fav=e.target.closest('[data-favorite]');if(fav){const id=fav.dataset.favorite;toggleFavorite(id);document.querySelector(`[data-favorite="${id}"]`)?.focus();return;}const open=e.target.closest('[data-open]');if(open)openViewer(open.dataset.open);});
 document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{state.query=b.dataset.query;$('hero-search').value=state.query;state.category='todas';render();$('jornadas').scrollIntoView({behavior:'smooth'});}));
 $('clear-sidebar').addEventListener('click',()=>clearFilters());

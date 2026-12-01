@@ -85,7 +85,7 @@ export const guides: Record<string, Guide> = {
     ],
   },
   'consultar-contracheque': {
-    channel: 'Portal Expresso', url: 'https://goias.gov.br/portal-expresso',
+    channel: 'Portal Expresso', url: expresso,
     result: 'O contracheque consultado pode ser visualizado, impresso ou baixado.',
     stages: [
       ['Acesse o Portal Expresso', 'Escolha sua forma de login (Servidor, ID Goiás ou gov.br), acesse o Portal do Servidor e selecione Consultar Contracheque.'],
