@@ -76,12 +76,19 @@ function getVisible() {
 function card(j) {
   const cat=categoryFor(j.categoria); const fav=favorites.has(j.id);
   return `<article class="journey-card">
-      <div class="card-visual">${j.miniatura ? `<img src="${esc(j.miniatura)}" loading="lazy" alt="" />` : ""}
-        <button type="button" class="card-fav ${fav?'is-favorite':''}" data-favorite="${j.id}" aria-pressed="${fav}" aria-label="${fav?'Remover dos favoritos':'Adicionar aos favoritos'}: ${esc(j.titulo)}" title="${fav?'Remover dos favoritos':'Adicionar aos favoritos'}">${icon('heart')}</button></div>
+      <span class="service-symbol" aria-hidden="true">${icon(cat.icone)}</span>
       <div class="card-content"><div class="card-meta"><span>${esc(cat.nome)}</span><span class="meta-dot"></span><span class="step-meta">${j.passos} etapas</span></div>
       <h3>${esc(j.titulo)}</h3><p>${esc(j.descricao)}</p>
-      <div class="card-actions"><a class="card-open" href="/jornadas/${j.id}">Ver jornada ${icon('arrow-right')}</a>${j.imagem ? `<button class="card-download" type="button" data-open="${j.id}" aria-label="Ampliar jornada: ${esc(j.titulo)}">${icon('eye')}</button><a class="card-download" title="Baixar: ${esc(j.titulo)}" aria-label="Baixar a jornada: ${esc(j.titulo)}" href="${j.imagem}" data-record-download="${j.id}" download>${icon('download')}</a>` : ""}</div>
-      ${j.servico ? `<a class="card-service" href="${esc(j.servico)}" data-record-service="${j.id}">${j.servico.endsWith('/expresso') ? 'Abrir Portal Expresso' : 'Acessar serviço oficial'} ${icon('external')}</a>` : ""}
+      </div>
+      <div class="row-actions">
+        <div class="row-links">
+          <a class="card-open" href="/jornadas/${j.id}">Ver jornada ${icon('arrow-right')}</a>
+          ${j.servico ? `<a class="card-service" href="${esc(j.servico)}" data-record-service="${j.id}">${j.servico.endsWith('/expresso') ? 'Abrir Portal Expresso' : 'Acessar serviço oficial'} ${icon('external')}</a>` : ''}
+        </div>
+        <div class="row-tools">
+          <button type="button" class="card-fav ${fav ? 'is-favorite' : ''}" data-favorite="${j.id}" aria-pressed="${fav}" aria-label="${fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}: ${esc(j.titulo)}" title="${fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">${icon('heart')}</button>
+          ${j.imagem ? `<button class="card-download" type="button" data-open="${j.id}" aria-label="Ampliar jornada: ${esc(j.titulo)}" title="Ampliar jornada">${icon('eye')}</button><a class="card-download" title="Baixar jornada" aria-label="Baixar a jornada: ${esc(j.titulo)}" href="${esc(j.imagem)}" data-record-download="${j.id}" download>${icon('download')}</a>` : ''}
+        </div>
       </div></article>`;
 }
 function render() {
@@ -159,12 +166,15 @@ async function loadCatalog() {
     JORNADAS = [];
     catalogStatus.textContent = 'Não foi possível carregar as jornadas. Recarregue a página para tentar novamente.';
   }
-  $('total-count').textContent = JORNADAS.length;
+  const featured = ['consultar-contracheque', 'agendar-servicos-ago', 'consultar-processo-sei'];
+  const list = $('featured-services');
+  list.innerHTML = featured.map(id => JORNADAS.find(item => item.id === id)).filter(Boolean)
+    .map(item => `<li><a href="/jornadas/${item.id}">${esc(item.titulo)} ${icon('arrow-right')}</a></li>`).join('');
+  list.closest('aside').hidden = !list.children.length;
   render();
   updateSuggestions();
 }
 loadCatalog();
-$('category-count').textContent=CATEGORIAS.length-1;
 JORNADAS = [];
 render();
 $('hero-search').addEventListener('input',e=>{state.query=e.target.value;render();});
@@ -173,7 +183,6 @@ $('category-chips').addEventListener('click',e=>{const b=e.target.closest('[data
 $('sidebar-categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category, e.currentTarget);});
 $('journey-grid').addEventListener('click',e=>{const fav=e.target.closest('[data-favorite]');if(fav){const id=fav.dataset.favorite;toggleFavorite(id);document.querySelector(`[data-favorite="${id}"]`)?.focus();return;}const open=e.target.closest('[data-open]');if(open)openViewer(open.dataset.open);});
 document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{state.query=b.dataset.query;$('hero-search').value=state.query;state.category='todas';render();$('jornadas').scrollIntoView({behavior:'smooth'});}));
-$('clear-sidebar').addEventListener('click',()=>clearFilters());
 $('clear-empty').addEventListener('click',()=>clearFilters());
 $('active-query').addEventListener('click',e=>{if(e.target.closest('#clear-query')){state.query='';$('hero-search').value='';render();}});
 $('viewer-close').addEventListener('click',closeViewer);
@@ -275,3 +284,9 @@ $('journey-grid').addEventListener('click', event => {
   const link = event.target.closest('[data-record-service]');
   if (link) sendEvent('link_oficial', link.dataset.recordService);
 });
+
+function openProgressFromHash() {
+  if (location.hash === '#meu-progresso') $('meu-progresso').open = true;
+}
+openProgressFromHash();
+window.addEventListener('hashchange', openProgressFromHash);

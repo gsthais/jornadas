@@ -53,3 +53,37 @@ body{background:#f2f6f7}
 .steps li:has(input:checked){background:#e7f7ef;border-color:#80b7a4}
 .steps meter,.reading-progress progress{accent-color:var(--green);width:min(100%,22rem)}
 .reading-progress{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;color:var(--green);font-weight:650}
+:root {
+  --background: #fff;
+  --ink: #18221e;
+  --muted: #4b5b53;
+  --green: #1c553c;
+  --border: #d3dcd6;
+  --radius: .3rem;
+}
+body { background: var(--background); }
+.site-header, .site-footer { background: #edf2ec; }
+.content>h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  letter-spacing: -.045em;
+  color: #1c3227;
+}
+.panel {
+  padding: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+}
+.steps li {
+  padding: .75rem 1rem;
+  border: 0;
+  border-left: 2px solid var(--border);
+  border-radius: 0;
+  background: #f7f9f7;
+}
+.steps li:has(input:checked) {
+  background: #edf4ee;
+  border-color: var(--green);
+}
