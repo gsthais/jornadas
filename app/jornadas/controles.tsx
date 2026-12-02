@@ -63,16 +63,20 @@ export function Actions({ slug, title, image }: { slug: string; title: string; i
 export function Viewer({ image, title }: { image: string; title: string }) {
   const [zoom, setZoom] = useState(100);
   const frame = useRef<HTMLDivElement>(null);
-  return <figure>
-    <div className="actions">
-      <button type="button" onClick={() => setZoom(Math.max(100, zoom - 25))} disabled={zoom === 100}>Reduzir zoom</button>
-      <span aria-live="polite">{zoom}%</span>
-      <button type="button" onClick={() => setZoom(Math.min(300, zoom + 25))} disabled={zoom === 300}>Aumentar zoom</button>
+  return <figure className="diagram-viewer">
+    <div className="diagram-toolbar" aria-label="Controles da jornada visual">
+      <div className="diagram-zoom">
+        <button type="button" aria-label="Reduzir zoom" onClick={() => setZoom(Math.max(100, zoom - 25))} disabled={zoom === 100}>−</button>
+        <output aria-live="polite">{zoom}%</output>
+        <button type="button" aria-label="Aumentar zoom" onClick={() => setZoom(Math.min(300, zoom + 25))} disabled={zoom === 300}>+</button>
+      </div>
       <button type="button" onClick={async () => {
-        try { await frame.current?.requestFullscreen(); }
-        catch { window.location.assign(image); }
+        try {
+          if (!frame.current?.requestFullscreen) throw new Error('Tela cheia indisponível');
+          await frame.current.requestFullscreen();
+        } catch { window.location.assign(image); }
       }}>Tela cheia</button>
-      <a href={image} target="_blank" rel="noreferrer">Abrir imagem em nova aba</a>
+      <a className="button" href={image} target="_blank" rel="noreferrer">Abrir em nova aba ↗</a>
     </div>
     <div ref={frame} className="image-scroll" tabIndex={0} role="region" aria-label="Imagem ampliável da jornada">
       {/* eslint-disable-next-line @next/next/no-img-element */}

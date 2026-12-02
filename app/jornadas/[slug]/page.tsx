@@ -27,8 +27,9 @@ export default async function Journey({ params }: Props) {
   const comparison = result?.data;
   const category = catalog.categorias.find(item => item.id === journey.categoria);
   const related = journeys.filter(item => item.categoria === journey.categoria && item.id !== slug);
-  return <>
-    <a href="/#jornadas">Voltar ao catálogo</a>
+  return <article className="journey-detail">
+    <header className="journey-hero">
+      <a className="journey-back" href="/#jornadas">← Voltar ao catálogo</a>
     <p className="lead">{category?.nome} · {journey.passos} etapas{guide.alternative ? ' conforme a modalidade' : ''}</p>
     <h1>{journey.titulo}</h1>
     <p className="lead">{journey.descricao}</p>
@@ -36,7 +37,17 @@ export default async function Journey({ params }: Props) {
     {guide.requirement && <p>{guide.requirement}</p>}
     {guide.url && <p><OfficialLink slug={slug} url={guide.url} /></p>}
     <Actions slug={slug} title={journey.titulo} image={journey.imagem} />
-    <nav aria-label="Nesta jornada"><a href="#passo-a-passo">Passo a passo</a>{journey.imagem && <a href="#jornada-visual">Jornada visual</a>}{process.env.SUPABASE_SERVICE_ROLE_KEY && <a href="#avaliacao">Avaliar orientação</a>}</nav>
+    <nav className="journey-index" aria-label="Nesta jornada">
+      {journey.imagem && <a href="#jornada-visual">Jornada visual</a>}
+      <a href="#passo-a-passo">Passo a passo</a>
+      {process.env.SUPABASE_SERVICE_ROLE_KEY && <a href="#avaliacao">Avaliar orientação</a>}
+    </nav>
+    </header>
+    <div className={journey.imagem ? 'journey-workspace with-image' : 'journey-workspace'}>
+    {journey.imagem && <section className="panel visual-panel" id="jornada-visual" aria-labelledby="visual-heading">
+      <h2 id="visual-heading">Jornada visual</h2>
+      <Viewer image={journey.imagem} title={journey.titulo} />
+    </section>}
     <section className="panel" id="passo-a-passo">
       <h2>Passo a passo</h2>
       <p>Você pode marcar as orientações que já leu. A marcação fica neste navegador e acompanha apenas a leitura.</p>
@@ -49,15 +60,12 @@ export default async function Journey({ params }: Props) {
       </>}
       <p><strong>Resultado esperado</strong> · {guide.result}</p>
     </section>
-    {journey.imagem && <section className="panel" id="jornada-visual">
-      <h2>Jornada visual</h2>
-      <Viewer image={journey.imagem} title={journey.titulo} />
-    </section>}
-    {comparison && <section className="panel"><h2>Evolução da jornada</h2><ComparisonView data={comparison as Parameters<typeof ComparisonView>[0]['data']} /></section>}
+    </div>
+    {comparison ? <section className="panel"><h2>Evolução da jornada</h2><ComparisonView data={comparison as Parameters<typeof ComparisonView>[0]['data']} /></section> : null}
     {cards.filter(card => card.jornadas.includes(slug)).map(card => <section key={card.id} className="panel"><h2>Carta de serviço</h2><a href={`/cartas-de-servicos#${card.id}`}>{card.titulo}</a></section>)}
     {process.env.SUPABASE_SERVICE_ROLE_KEY && <Feedback slug={slug} steps={journey.passos} />}
-    {related.length > 0 && <section className="panel"><h2>Jornadas relacionadas</h2><ul>{related.map(item =>
+    {related.length > 0 && <section className="panel journey-related"><h2>Jornadas relacionadas</h2><ul>{related.map(item =>
       <li key={item.id}><a href={`/jornadas/${item.id}`}>{item.titulo}</a></li>
     )}</ul></section>}
-  </>;
+  </article>;
 }
