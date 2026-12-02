@@ -87,3 +87,15 @@ body { background: var(--background); }
   background: #edf4ee;
   border-color: var(--green);
 }
+
+:root {
+  --background: #faf7f1;
+  --ink: #29251f;
+  --muted: #585149;
+  --green: #504333;
+  --border: #ded6ca;
+}
+.site-header, .site-footer { background: #eee6da; }
+.content>h1 { color: var(--ink); }
+.steps li { background: #f2ede5; }
+.steps li:has(input:checked) { background: #ece3d7; }

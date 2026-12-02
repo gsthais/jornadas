@@ -139,3 +139,61 @@
   .catalog-toolbar { gap: .6rem; }
   .sort-control { justify-content: flex-start; }
 }
+
+:root {
+  --ink: #29251f;
+  --ink-soft: #4b4439;
+  --ink-muted: #585149;
+  --green: #504333;
+  --green-dark: #372e24;
+  --line: #ded6ca;
+  --background: #f5f0e8;
+}
+.site-header { background: #faf7f1; }
+.brand-icon { background: #eae1d4; color: #504333; border-radius: 50%; }
+.brand-text strong { color: var(--ink); }
+.header-external { border-radius: 999px; background: #342e26; color: #fff; }
+.header-external:hover { background: #565044; color: #fff; }
+.hero {
+  width: min(1320px, calc(100% - 40px));
+  margin-top: 20px;
+  min-height: clamp(420px, 40vw, 535px);
+  padding: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  border: 1px solid #e1d4c3;
+  border-radius: 28px;
+  background: #eee4d6;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.hero-copy { align-self: center; }
+.hero-label { margin: 0 0 1rem; color: #504333; font-size: .72rem; font-weight: 750; letter-spacing: .16em; }
+.hero h1 { color: #29241e; font-size: clamp(3.2rem, 6.6vw, 6rem); max-width: 13ch; text-wrap: balance; }
+.hero-description { color: #3e362d; max-width: 34ch; }
+.search-field { border-radius: 999px; border-color: #927e66; background: #fffaf3; }
+.search-field:focus-within { border-color: #6d5740; box-shadow: 0 0 0 3px #e2c6a5; }
+.search-field input::placeholder { color: #62564a; }
+.search-field input { color: #29241e; }
+.search-shortcut { background: #f2eae0; border-color: #e4d7c7; }
+.featured-services { border: 1px solid #e1d4c3; align-self: center; padding: 1.15rem 1.3rem; border-radius: 16px; background: #fff9f0; }
+.featured-services a { border-color: #dfd2c3; }
+.featured-services li:last-child a { border-bottom: 0; }
+.explore { margin-top: 0; }
+.service-symbol, .sidebar-category.selected, .card-open, .row-tools .is-favorite { background: #ede4d7; color: var(--green-dark); border-color: #d8c8b4; }
+.card-open:hover, .card-service:hover, .row-tools .card-fav:hover, .row-tools .card-download:hover { background: #e7d7c3; color: var(--green-dark); }
+.site-footer { background: #eee6da; }
+@media (max-width: 700px) {
+  .hero { width: calc(100% - 20px); min-height: 0; margin-top: 10px; padding: 1.35rem; grid-template-columns: 1fr; border-radius: 20px; }
+  .hero h1 { font-size: clamp(2.7rem, 11vw, 3.7rem); }
+}
+.featured-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #faf7f0;
+  border: 1px solid #e6dbcc;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+.footer-brand > div > strong, .footer-brand > div > span, .footer-inner > p, .footer-inner > a { color: #42382e; }
