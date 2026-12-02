@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f7f9fb" />
+  <meta name="theme-color" content="#f5f2ea" />
   <meta name="description" content="Jornadas do usuário: orientações visuais, passo a passo, para acessar serviços públicos do Estado de Goiás." />
-  <title>Jornadas do Usuário | Guia de Serviços</title>
+  <title>Central de Experiência do Usuário | GEMOP</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/design-tokens.css" />
   <link rel="stylesheet" href="/central.css" />
   <script defer src="/busca.js"></script>
   <script defer src="/catalogo.js"></script>
@@ -17,26 +18,20 @@
   <main id="inicio">
     <div class="showcase container">
       <header class="showcase-header">
-        <a href="#inicio" class="identity"><img src="/assets/favicon.svg" alt="" /> <span>Guia de Serviços <small>Goiás</small></span></a>
+        <a href="#inicio" class="identity"><img src="/assets/favicon.svg" alt="" /> <span>Central de Experiência do Usuário <small>GEMOP · SEAD Goiás</small></span></a>
         <nav class="main-nav" aria-label="Navegação principal">
           <a href="#inicio" aria-current="page">Início</a>
           <a href="#jornadas">Jornadas</a>
           <a href="#meu-progresso">Meu progresso</a>
+          <a href="/cartas-de-servicos">Cartas de serviços</a>
         </nav>
         <a class="pill dark" href="https://www.go.gov.br/expresso">Portal Expresso <span data-icon="external"></span></a>
       </header>
 
-      <nav class="side-nav" aria-label="Atalhos">
-        <a href="#inicio" aria-label="Início" title="Início"><span data-icon="home"></span></a>
-        <a href="#jornadas" aria-label="Catálogo" title="Catálogo"><span data-icon="grid"></span></a>
-        <button type="button" id="show-favorites" aria-label="Meus favoritos" title="Meus favoritos"><span data-icon="heart"></span></button>
-        <a href="#meu-progresso" aria-label="Progresso" title="Progresso"><span data-icon="check-circle"></span></a>
-      </nav>
-
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Serviços de Goiás,<br><em>passo a passo.</em></h1>
-          <p>Encontre a jornada, confira as etapas e acesse o serviço oficial.</p>
+          <h1 id="hero-title">Jornadas que revelam a <em>experiência</em> do cidadão.</h1>
+          <p>Mapeamento, análise e consulta de jornadas para serviços públicos mais simples, eficientes e humanos.</p>
           <label class="search-field" for="hero-search">
             <span data-icon="search"></span>
             <input id="hero-search" type="search" autocomplete="off" placeholder="Qual serviço você procura?" aria-label="Buscar jornadas" />
@@ -48,33 +43,37 @@
             <button class="text-button" type="button" data-query="Agendamento">Agendamentos</button>
           </div>
         </div>
-        <div class="hero-artwork">
-          <div class="print-back" aria-hidden="true"></div>
-          <a class="print-frame" id="spotlight-image-link" href="/jornadas/agendar-servicos-ago">
-            <img id="spotlight-image" src="/assets/thumbs/agendar-servicos-ago.webp" alt="Jornada visual: Agendar serviços pelo AGO" />
-          </a>
-        </div>
+        <figure class="hero-artwork">
+          <span class="photo-layer" aria-hidden="true"></span>
+          <img class="hero-photo" src="/assets/oficina-jornadas.webp" width="1300" height="731" alt="Pessoas colaborando diante de um quadro com notas adesivas" fetchpriority="high" />
+          <svg class="journey-line" viewBox="0 0 290 154" fill="none" aria-hidden="true">
+            <path d="M3 113h91c30 0 28-56 58-56h70c23 0 27-29 27-53" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="6" cy="113" r="5" fill="currentColor"/><circle cx="150" cy="57" r="6" fill="currentColor"/><circle cx="249" cy="7" r="5" fill="currentColor"/>
+          </svg>
+        </figure>
       </section>
 
-      <div class="showcase-panels">
-        <section class="spotlight-panel" aria-labelledby="spotlight-heading">
-          <div class="spotlight-copy" aria-live="polite">
-            <p class="panel-label">Jornada em destaque</p>
-            <h2 id="spotlight-heading">Agendar serviços pelo AGO</h2>
-            <a id="spotlight-link" href="/jornadas/agendar-servicos-ago">Ver orientação <span data-icon="arrow-right"></span></a>
-          </div>
-          <div class="carousel-controls">
-            <button type="button" id="spotlight-prev" aria-label="Destaque anterior"><span data-icon="chevron-left"></span></button>
-            <button type="button" id="spotlight-next" aria-label="Próximo destaque"><span data-icon="chevron-right"></span></button>
-          </div>
-        </section>
-        <section class="shortcut-panel" aria-label="Categorias em destaque">
-          <button type="button" data-query="Contracheque"><span data-icon="file"></span><strong>Contracheque</strong></button>
-          <button type="button" data-query="SEI"><span data-icon="folder"></span><strong>Processos · SEI</strong></button>
-        </section>
-        <a class="progress-link" href="#meu-progresso"><span data-icon="check-circle"></span><strong>Meu progresso</strong><span>Acompanhar etapas lidas</span></a>
-      </div>
+      <section class="institutional-strip" aria-label="Resumo institucional">
+        <div><strong id="mapped-count">—</strong><span>Jornadas mapeadas</span></div>
+        <div><strong id="category-total">—</strong><span>Categorias de serviços</span></div>
+        <div class="strip-purpose"><strong>Foco no cidadão</strong><span>Orientações para acessar serviços de Goiás</span></div>
+      </section>
     </div>
+
+    <section class="spotlight-panel container" aria-labelledby="spotlight-heading">
+      <a class="spotlight-image-link" id="spotlight-image-link" href="/jornadas/agendar-servicos-ago">
+        <img id="spotlight-image" src="/assets/thumbs/agendar-servicos-ago.webp" alt="Jornada visual: Agendar serviços pelo AGO" loading="lazy" />
+      </a>
+      <div class="spotlight-copy" aria-live="polite">
+        <p class="panel-label">Jornada em destaque</p>
+        <h2 id="spotlight-heading">Agendar serviços pelo AGO</h2>
+        <a id="spotlight-link" href="/jornadas/agendar-servicos-ago">Ver orientação <span data-icon="arrow-right"></span></a>
+      </div>
+      <div class="carousel-controls">
+        <button type="button" id="spotlight-prev" aria-label="Destaque anterior"><span data-icon="chevron-left"></span></button>
+        <button type="button" id="spotlight-next" aria-label="Próximo destaque"><span data-icon="chevron-right"></span></button>
+      </div>
+    </section>
 
     <section id="jornadas" tabindex="-1" class="explore container" aria-labelledby="explore-heading">
       <div class="section-heading">
@@ -83,15 +82,11 @@
       </div>
 
       <div class="catalog-layout">
-        <aside class="sidebar" aria-label="Filtros de jornadas">
-          <div class="filter-panel">
-            <div class="sidebar-head"><span data-icon="sliders"></span><strong>Categorias</strong></div>
-            <div id="sidebar-categories" class="sidebar-categories"></div>
-          </div>
-        </aside>
-
         <div class="catalog-content">
           <div class="catalog-toolbar">
+            <label class="search-field catalog-search" for="catalog-search">
+              <span data-icon="search"></span><input id="catalog-search" type="search" placeholder="Buscar no catálogo" aria-label="Buscar no catálogo" />
+            </label>
             <div id="category-chips" class="category-chips" aria-label="Categorias"></div>
             <div class="sort-control"><span class="filter-field"><label for="sort-select">Ordenar</label><select id="sort-select" aria-label="Ordenar jornadas"><option value="featured">Em destaque</option><option value="az">A–Z</option><option value="category">Por categoria</option></select></span>
           <span class="filter-field"><label for="need-select">Necessidade</label>
@@ -123,8 +118,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand"><span class="footer-mark" data-icon="check-circle"></span><div><strong>Guia de Serviços</strong><span>Jornadas do Usuário • Goiás</span></div></div>
-      <p>Catálogo informativo. Para realizar os serviços, acesse os canais oficiais indicados em cada jornada.</p>
+      <p>GEMOP · Secretaria de Estado da Administração de Goiás</p>
       <a href="/cartas-de-servicos">Cartas de serviços</a>
+      <a href="https://unsplash.com/photos/two-people-brainstorming-with-sticky-notes-on-wall-ynkz9cpyvzI/">Crédito da fotografia</a>
       <a href="#inicio">Voltar ao topo <span data-icon="arrow-up"></span></a>
     </div>
   </footer>

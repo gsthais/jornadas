@@ -133,3 +133,35 @@ body { background: var(--background); }
   .content:has(.journey-detail) { width: calc(100% - 1.25rem); }
   .journey-hero { border-radius: 1.05rem; }
 }
+
+:root {
+  --background: var(--ivory);
+  --ink: var(--graphite);
+  --muted: var(--neutral-text);
+  --green: var(--deep);
+  --blue: var(--forest);
+  --border: var(--rule);
+}
+body { background: var(--ivory); font-family: var(--sans); }
+.site-header, .site-footer { background: #e7ece2; }
+.content>h1, .journey-hero h1 { font-family: var(--serif); color: var(--forest); }
+.journey-detail { --journey-paper: #fbf9f2; --journey-border: var(--rule); }
+.journey-hero {
+  background: #e4ebe0;
+  border-color: var(--rule);
+  border-radius: var(--radius-lg) var(--radius-lg) 3rem var(--radius-lg);
+}
+.journey-index a { color: var(--forest); background: var(--ivory); border-color: #aab8a6; }
+.journey-detail .panel { border-radius: var(--radius-lg); }
+.journey-detail .steps { list-style: none; padding-left: .9rem; }
+.journey-detail .steps li { position: relative; padding-left: 1.25rem; margin: 0; background: transparent; border-left: 1px solid #a4b49f; }
+.journey-detail .steps li::before {
+  content: attr(data-step);
+  position: absolute; top: .65rem; left: 0; transform: translateX(-50%);
+  display: grid; place-items: center; width: 1.5rem; height: 1.5rem;
+  border-radius: 50%; background: var(--forest); color: #fff; font-size: .72rem; font-weight: 750;
+}
+.journey-detail .steps li:has(input:checked) { background: #e8eee3; }
+.journey-detail .steps input, .reading-progress progress { accent-color: var(--deep); }
+.journey-related a { color: var(--deep); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }

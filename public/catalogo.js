@@ -67,9 +67,7 @@ try {favorites = new Set(JSON.parse(localStorage.getItem('jornadas-favoritos')||
 let previousFocus=null;
 
 function categoryFor(id) {return CATEGORIAS.find(c=>c.id===id)||CATEGORIAS[0];}
-function countCategory(id) {return id==='todas'?JORNADAS.length:id==='favoritos'?favorites.size:JORNADAS.filter(j=>j.categoria===id).length;}
 function buildCategories() {
-  $('sidebar-categories').innerHTML=CATEGORIAS.map(c=>`<button type="button" class="sidebar-category ${c.id===state.category?'selected':''}" data-category="${c.id}" aria-pressed="${c.id===state.category}"><span class="cat-icon">${icon(c.icone)}</span><span class="cat-name">${esc(c.nome)}</span><span class="cat-count">${countCategory(c.id)}</span></button>`).join('')+`<button type="button" class="sidebar-category ${state.category==='favoritos'?'selected':''}" data-category="favoritos" aria-pressed="${state.category==='favoritos'}"><span class="cat-icon">${icon('heart')}</span><span class="cat-name">Meus favoritos</span><span class="cat-count">${favorites.size}</span></button>`;
   $('category-chips').innerHTML=CATEGORIAS.map(c=>`<button type="button" class="category-chip ${c.id===state.category?'selected':''}" data-category="${c.id}" aria-pressed="${c.id===state.category}">${esc(c.curto)}</button>`).join('')+`<button type="button" class="category-chip ${state.category==='favoritos'?'selected':''}" data-category="favoritos" aria-pressed="${state.category==='favoritos'}">${icon('heart')} Favoritos</button>`;
 }
 function getVisible() {
@@ -120,7 +118,7 @@ function preview(journey) {
 function card(j) {
   const cat=categoryFor(j.categoria); const fav=favorites.has(j.id);
   return `<article class="journey-card">
-      <span class="service-symbol" aria-hidden="true">${icon(cat.icone)}</span>
+      ${j.miniatura ? `<a class="catalog-thumb" href="/jornadas/${j.id}" aria-label="Ver imagem da jornada: ${esc(j.titulo)}"><img src="${esc(j.miniatura)}" alt="" loading="lazy" /></a>` : ''}
       <div class="card-content"><div class="card-meta"><span>${esc(cat.nome)}</span><span class="meta-dot"></span><span class="step-meta">${j.passos} etapas</span></div>
       <h3>${esc(j.titulo)}</h3><p>${esc(j.descricao)}</p>
       </div>
@@ -137,6 +135,7 @@ function card(j) {
 }
 function render() {
   state.visible=getVisible();
+  if ($('catalog-search').value !== state.query) $('catalog-search').value = state.query;
   renderProgress();
   buildCategories();
   $('journey-grid').innerHTML=state.visible.map(card).join('');
@@ -228,12 +227,6 @@ function moveSpotlight(direction) {
 
 $('spotlight-prev').addEventListener('click', () => moveSpotlight(-1));
 $('spotlight-next').addEventListener('click', () => moveSpotlight(1));
-$('show-favorites').addEventListener('click', () => {
-  state.category = 'favoritos';
-  render();
-  $('jornadas').focus();
-});
-
 putIcons();
 const catalogStatus = $('catalog-status');
 async function loadCatalog() {
@@ -251,16 +244,24 @@ async function loadCatalog() {
     .map(id => JORNADAS.find(item => item.id === id))
     .filter(item => item?.miniatura);
   updateSpotlight();
+  $('mapped-count').textContent = JORNADAS.length;
+  $('category-total').textContent = new Set(JORNADAS.map(item => item.categoria)).size;
   render();
   updateSuggestions();
 }
 loadCatalog();
 JORNADAS = [];
 render();
-$('hero-search').addEventListener('input',e=>{state.query=e.target.value;render();});
+for (const search of [$('hero-search'), $('catalog-search')]) {
+  search.addEventListener('input', event => {
+    state.query = event.currentTarget.value;
+    $('hero-search').value = state.query;
+    render();
+    updateSuggestions();
+  });
+}
 $('sort-select').addEventListener('change',e=>{state.sort=e.target.value;render();});
 $('category-chips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category, e.currentTarget);});
-$('sidebar-categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category, e.currentTarget);});
 $('journey-grid').addEventListener('click',e=>{const fav=e.target.closest('[data-favorite]');if(fav){const id=fav.dataset.favorite;toggleFavorite(id);document.querySelector(`[data-favorite="${id}"]`)?.focus();return;}const open=e.target.closest('[data-open]');if(open)openViewer(open.dataset.open);});
 document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{state.query=b.dataset.query;$('hero-search').value=state.query;state.category='todas';render();$('jornadas').scrollIntoView({behavior:'smooth'});}));
 $('clear-empty').addEventListener('click',()=>clearFilters());
@@ -300,9 +301,7 @@ function updateSuggestions() {
     : historyEntries();
   $('search-suggestions').replaceChildren(...suggestions.map(label => new Option(label)));
 }
-$('hero-search').setAttribute('list', 'search-suggestions');
-$('hero-search').addEventListener('input', updateSuggestions);
-$('hero-search').addEventListener('keydown', event => {
+function submitSearch(event) {
   if (event.key !== 'Enter') return;
   event.preventDefault();
   const query = state.query.trim().slice(0, 100);
@@ -313,7 +312,11 @@ $('hero-search').addEventListener('keydown', event => {
   }
   if (query) sendEvent(state.visible.length ? 'busca' : 'busca_sem_resultados');
   $('jornadas').focus();
-});
+}
+for (const search of [$('hero-search'), $('catalog-search')]) {
+  search.setAttribute('list', 'search-suggestions');
+  search.addEventListener('keydown', submitSearch);
+}
 $('clear-history').addEventListener('click', () => {
   try { localStorage.removeItem(historyKey); } catch {}
   updateSuggestions();

@@ -1,0 +1,21 @@
+@font-face { font-family: "DM Serif Display"; src: url("./fonts/dm-serif.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "DM Serif Display"; src: url("./fonts/dm-serif-italic.woff2") format("woff2"); font-display: swap; font-weight: 400; font-style: italic; }
+@font-face { font-family: Manrope; src: url("./fonts/manrope.woff2") format("woff2"); font-display: swap; font-weight: 400 800; }
+:root {
+  --forest: #193d32;
+  --deep: #124b32;
+  --moss: #52745c;
+  --sage: #bccbb5;
+  --ivory: #f5f2ea;
+  --beige: #eae3d6;
+  --graphite: #222622;
+  --neutral-text: #4b594e;
+  --rule: #d1d7ca;
+  --focus: #20634b;
+  --serif: "DM Serif Display", Georgia, serif;
+  --sans: Manrope, system-ui, sans-serif;
+  --space: 1rem;
+  --radius-sm: .45rem;
+  --radius-lg: 1.4rem;
+  --shadow-soft: 0 14px 34px #193d3214;
+}
