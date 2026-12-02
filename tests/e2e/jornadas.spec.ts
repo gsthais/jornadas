@@ -65,3 +65,15 @@ test('expõe o canal oficial e desbloqueia a primeira conquista após a leitura'
   await expect(page.locator('#progress-count')).toHaveText('1 jornada lida');
   await expect(page.getByText('Conquista desbloqueada', { exact: true })).toBeVisible();
 });
+
+test('consulta e marca as etapas no catálogo sem sair da página', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#hero-search').fill('férias');
+  const card = page.locator('.journey-card').filter({ has: page.getByRole('heading', { name: /período aquisitivo/i }) });
+  await card.getByText('Consultar etapas', { exact: true }).click();
+  await expect(card.locator('details')).toHaveAttribute('open', '');
+  for (const box of await card.getByRole('checkbox').all()) await box.check();
+  await expect(page.locator('#progress-count')).toHaveText('1 jornada lida');
+  await card.getByRole('button', { name: 'Ampliar imagem' }).click();
+  await expect(page.locator('#viewer')).toBeVisible();
+});

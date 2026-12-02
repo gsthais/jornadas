@@ -73,6 +73,48 @@ function buildCategories() {
 function getVisible() {
   return CatalogSearch.search(JORNADAS, state, favorites, categoryFor);
 }
+const openPreviews = new Set();
+
+function readingSelection(id) {
+  try {
+    const value = JSON.parse(localStorage.getItem('jornadas-leitura-' + id) || '[]');
+    return new Set(Array.isArray(value) ? value : []);
+  } catch { return new Set(); }
+}
+
+function previewSteps(journey, stages, prefix, start, selected) {
+  return `<ol class="preview-timeline" start="${start}">${stages.map(([title, content, target], index) => {
+    const step = start + index;
+    const key = `${prefix}-${step}`;
+    const anchor = `${journey.id}-${key}`;
+    return `<li id="${anchor}">
+      <label><input type="checkbox" data-reading="${key}" data-journey="${journey.id}" ${selected.has(key) ? 'checked' : ''} />
+      <strong>${esc(title)}</strong></label>
+      <p>${esc(content)}</p>
+      ${target ? `<a href="#${journey.id}-${prefix}-${target}">Ir para a etapa ${target}</a>` : ''}
+    </li>`;
+  }).join('')}</ol>`;
+}
+
+function preview(journey) {
+  if (!journey.passosTexto?.length) return '';
+  const read = readingSelection(journey.id);
+  return `<details class="journey-preview" data-preview="${journey.id}" ${openPreviews.has(journey.id) ? 'open' : ''}>
+    <summary>Consultar etapas ${icon('chevron-right')}</summary>
+    <div class="preview-body">
+      <div class="preview-guide">
+        ${journey.caminhosAlternativos ? '<h4>Pelo gov.br</h4>' : ''}
+        ${previewSteps(journey, journey.passosTexto, 'principal', 1, read)}
+        ${journey.caminhosAlternativos ? `<h4>Outras formas de cadastro</h4>${previewSteps(journey, journey.caminhosAlternativos, 'alternativo', 3, read)}` : ''}
+      </div>
+      ${journey.miniatura ? `<button class="preview-image" type="button" data-open="${journey.id}">
+        <img src="${esc(journey.miniatura)}" loading="lazy" alt="" />
+        <span>Ampliar imagem ${icon('eye')}</span>
+      </button>` : ''}
+    </div>
+  </details>`;
+}
+
 function card(j) {
   const cat=categoryFor(j.categoria); const fav=favorites.has(j.id);
   return `<article class="journey-card">
@@ -89,7 +131,7 @@ function card(j) {
           <button type="button" class="card-fav ${fav ? 'is-favorite' : ''}" data-favorite="${j.id}" aria-pressed="${fav}" aria-label="${fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}: ${esc(j.titulo)}" title="${fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}">${icon('heart')}</button>
           ${j.imagem ? `<button class="card-download" type="button" data-open="${j.id}" aria-label="Ampliar jornada: ${esc(j.titulo)}" title="Ampliar jornada">${icon('eye')}</button><a class="card-download" title="Baixar jornada" aria-label="Baixar a jornada: ${esc(j.titulo)}" href="${esc(j.imagem)}" data-record-download="${j.id}" download>${icon('download')}</a>` : ''}
         </div>
-      </div></article>`;
+      </div>${preview(j)}</article>`;
 }
 function render() {
   state.visible=getVisible();
@@ -290,3 +332,21 @@ function openProgressFromHash() {
 }
 openProgressFromHash();
 window.addEventListener('hashchange', openProgressFromHash);
+
+$('journey-grid').addEventListener('toggle', event => {
+  const panel = event.target;
+  if (!panel.matches('details[data-preview]') || !panel.isConnected) return;
+  if (panel.open) openPreviews.add(panel.dataset.preview);
+  else openPreviews.delete(panel.dataset.preview);
+}, true);
+$('journey-grid').addEventListener('change', event => {
+  const input = event.target.closest('input[data-reading]');
+  if (!input) return;
+  const { journey, reading } = input.dataset;
+  const selected = readingSelection(journey);
+  if (input.checked) selected.add(reading);
+  else selected.delete(reading);
+  try { localStorage.setItem('jornadas-leitura-' + journey, JSON.stringify([...selected])); }
+  catch { return; }
+  renderProgress();
+});
