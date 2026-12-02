@@ -77,3 +77,15 @@ test('consulta e marca as etapas no catálogo sem sair da página', async ({ pag
   await card.getByRole('button', { name: 'Ampliar imagem' }).click();
   await expect(page.locator('#viewer')).toBeVisible();
 });
+
+test('troca o destaque com a arte original e atualiza o atalho da jornada', async ({ page }) => {
+  await page.goto('/');
+  const title = page.locator('#spotlight-heading');
+  await expect(title).toHaveText('Agendar serviços pelo AGO');
+  await page.getByRole('button', { name: 'Próximo destaque' }).click();
+  await expect(title).toHaveText('Consultar contracheque');
+  await expect(page.locator('#spotlight-image')).toHaveAttribute('src', /assets\/thumbs\/consultar-contracheque\.webp$/);
+  await expect(page.locator('#spotlight-link')).toHaveAttribute('href', '/jornadas/consultar-contracheque');
+  await page.getByRole('button', { name: 'Destaque anterior' }).click();
+  await expect(title).toHaveText('Agendar serviços pelo AGO');
+});

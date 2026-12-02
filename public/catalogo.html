@@ -7,7 +7,6 @@
   <meta name="description" content="Jornadas do usuário: orientações visuais, passo a passo, para acessar serviços públicos do Estado de Goiás." />
   <title>Jornadas do Usuário | Guia de Serviços</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="/central.css" />
   <script defer src="/busca.js"></script>
   <script defer src="/catalogo.js"></script>
@@ -15,51 +14,67 @@
 <body>
   <a class="skip-link" href="#jornadas">Ir para as jornadas</a>
 
-  <header class="site-header">
-    <div class="header-inner container">
-      <a class="brand" href="#inicio">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none"><path d="M9 24c0-8.3 6.7-15 15-15 8.3 0 15 6.7 15 15 0 8.3-6.7 15-15 15C15.7 39 9 32.3 9 24Z" stroke="currentColor" stroke-width="3"/><path d="m16 24 5.6 5.6L33 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="brand-text"><strong>Guia de Serviços</strong><small>Jornadas do Usuário • Goiás</small></span>
-      </a>
-      <nav class="desktop-navigation" aria-label="Navegação principal">
-        <a class="nav-link" href="#jornadas">Serviços</a>
-        <a class="nav-link" href="#meu-progresso">Meu progresso</a>
-        <a class="nav-link" href="/cartas-de-servicos">Cartas de serviços</a>
-      </nav>
-      <a class="header-external" aria-label="Portal Expresso" href="https://www.go.gov.br/expresso" target="_blank" rel="noopener noreferrer">
-        Portal Expresso <span data-icon="external" aria-hidden="true"></span>
-      </a>
-    </div>
-  </header>
-
   <main id="inicio">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="hero-label">GOVERNO DE GOIÁS</p>
-        <h1 id="hero-title">Guia de serviços de Goiás</h1>
-        <p class="hero-description">Consulte as etapas e acesse o canal oficial de cada serviço.</p>
-        <div class="hero-search-wrap">
+    <div class="showcase container">
+      <header class="showcase-header">
+        <a href="#inicio" class="identity"><img src="/assets/favicon.svg" alt="" /> <span>Guia de Serviços <small>Goiás</small></span></a>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#inicio" aria-current="page">Início</a>
+          <a href="#jornadas">Jornadas</a>
+          <a href="#meu-progresso">Meu progresso</a>
+        </nav>
+        <a class="pill dark" href="https://www.go.gov.br/expresso">Portal Expresso <span data-icon="external"></span></a>
+      </header>
+
+      <nav class="side-nav" aria-label="Atalhos">
+        <a href="#inicio" aria-label="Início" title="Início"><span data-icon="home"></span></a>
+        <a href="#jornadas" aria-label="Catálogo" title="Catálogo"><span data-icon="grid"></span></a>
+        <button type="button" id="show-favorites" aria-label="Meus favoritos" title="Meus favoritos"><span data-icon="heart"></span></button>
+        <a href="#meu-progresso" aria-label="Progresso" title="Progresso"><span data-icon="check-circle"></span></a>
+      </nav>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Serviços de Goiás,<br><em>passo a passo.</em></h1>
+          <p>Encontre a jornada, confira as etapas e acesse o serviço oficial.</p>
           <label class="search-field" for="hero-search">
-            <span data-icon="search" aria-hidden="true"></span>
-            <input id="hero-search" type="search" autocomplete="off" placeholder="Qual serviço você está procurando?" aria-label="Buscar jornadas por nome, categoria ou palavra-chave" /><datalist id="search-suggestions"></datalist>
-            <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+            <span data-icon="search"></span>
+            <input id="hero-search" type="search" autocomplete="off" placeholder="Qual serviço você procura?" aria-label="Buscar jornadas" />
+            <datalist id="search-suggestions"></datalist>
+            <kbd aria-hidden="true">Ctrl K</kbd>
           </label>
-          <div class="quick-searches" aria-label="Buscas sugeridas">
-            <span>Buscas rápidas:</span>
-            <button data-query="Contracheque">Contracheque</button>
-            <button data-query="SEI">SEI</button>
-            <button data-query="Agendamento">Agendamento</button>
+          <div class="hero-actions">
+            <a class="pill dark" href="#jornadas">Explorar jornadas <span data-icon="arrow-right"></span></a>
+            <button class="text-button" type="button" data-query="Agendamento">Agendamentos</button>
           </div>
         </div>
+        <div class="hero-artwork">
+          <div class="print-back" aria-hidden="true"></div>
+          <a class="print-frame" id="spotlight-image-link" href="/jornadas/agendar-servicos-ago">
+            <img id="spotlight-image" src="/assets/thumbs/agendar-servicos-ago.webp" alt="Jornada visual: Agendar serviços pelo AGO" />
+          </a>
+        </div>
+      </section>
+
+      <div class="showcase-panels">
+        <section class="spotlight-panel" aria-labelledby="spotlight-heading">
+          <div class="spotlight-copy" aria-live="polite">
+            <p class="panel-label">Jornada em destaque</p>
+            <h2 id="spotlight-heading">Agendar serviços pelo AGO</h2>
+            <a id="spotlight-link" href="/jornadas/agendar-servicos-ago">Ver orientação <span data-icon="arrow-right"></span></a>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" id="spotlight-prev" aria-label="Destaque anterior"><span data-icon="chevron-left"></span></button>
+            <button type="button" id="spotlight-next" aria-label="Próximo destaque"><span data-icon="chevron-right"></span></button>
+          </div>
+        </section>
+        <section class="shortcut-panel" aria-label="Categorias em destaque">
+          <button type="button" data-query="Contracheque"><span data-icon="file"></span><strong>Contracheque</strong></button>
+          <button type="button" data-query="SEI"><span data-icon="folder"></span><strong>Processos · SEI</strong></button>
+        </section>
+        <a class="progress-link" href="#meu-progresso"><span data-icon="check-circle"></span><strong>Meu progresso</strong><span>Acompanhar etapas lidas</span></a>
       </div>
-      <aside class="featured-services" aria-labelledby="featured-title">
-        <img class="featured-image" src="/assets/thumbs/agendar-servicos-ago.webp" alt="Prévia da jornada Agendar serviços pelo AGO" />
-        <h2 id="featured-title">Acesso rápido</h2>
-        <ul id="featured-services"></ul>
-      </aside>
-    </section>
+    </div>
 
     <section id="jornadas" tabindex="-1" class="explore container" aria-labelledby="explore-heading">
       <div class="section-heading">

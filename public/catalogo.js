@@ -28,6 +28,8 @@ let JORNADAS = [
 ].map(item => ({...item, imagem:`./assets/jornadas/${item.id}.png`, miniatura:`./assets/thumbs/${item.id}.webp`}));
 
 const PATHS = {
+  home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>',
+  file: '<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/>',
   search:'<circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/>',
   external:'<path d="M13 5h6v6M19 5l-9 9"/><path d="M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>',
   'check-circle':'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.6L16 9"/>',
@@ -195,6 +197,43 @@ function moveViewer(dir) {
 }
 function setZoom(value){state.zoom=Math.min(2.5,Math.max(.7,Math.round(value*10)/10));$('viewer-image').style.width=(state.zoom*100)+'%';$('zoom-level').textContent=Math.round(state.zoom*100)+'%';}
 
+let featuredJourneys = [];
+let featuredIndex = 0;
+
+function updateSpotlight() {
+  const item = featuredJourneys[featuredIndex];
+  $('spotlight-prev').disabled = featuredJourneys.length < 2;
+  $('spotlight-next').disabled = featuredJourneys.length < 2;
+  if (!item) {
+    $('spotlight-image-link').hidden = true;
+    $('spotlight-link').hidden = true;
+    $('spotlight-heading').textContent = 'Explore o catálogo';
+    return;
+  }
+  $('spotlight-image-link').hidden = false;
+  $('spotlight-link').hidden = false;
+  const path = '/jornadas/' + item.id;
+  $('spotlight-image-link').href = path;
+  $('spotlight-link').href = path;
+  $('spotlight-heading').textContent = item.titulo;
+  $('spotlight-image').src = item.miniatura;
+  $('spotlight-image').alt = 'Jornada visual: ' + item.titulo;
+}
+
+function moveSpotlight(direction) {
+  if (featuredJourneys.length < 2) return;
+  featuredIndex = (featuredIndex + direction + featuredJourneys.length) % featuredJourneys.length;
+  updateSpotlight();
+}
+
+$('spotlight-prev').addEventListener('click', () => moveSpotlight(-1));
+$('spotlight-next').addEventListener('click', () => moveSpotlight(1));
+$('show-favorites').addEventListener('click', () => {
+  state.category = 'favoritos';
+  render();
+  $('jornadas').focus();
+});
+
 putIcons();
 const catalogStatus = $('catalog-status');
 async function loadCatalog() {
@@ -208,11 +247,10 @@ async function loadCatalog() {
     JORNADAS = [];
     catalogStatus.textContent = 'Não foi possível carregar as jornadas. Recarregue a página para tentar novamente.';
   }
-  const featured = ['consultar-contracheque', 'agendar-servicos-ago', 'consultar-processo-sei'];
-  const list = $('featured-services');
-  list.innerHTML = featured.map(id => JORNADAS.find(item => item.id === id)).filter(Boolean)
-    .map(item => `<li><a href="/jornadas/${item.id}">${esc(item.titulo)} ${icon('arrow-right')}</a></li>`).join('');
-  list.closest('aside').hidden = !list.children.length;
+  featuredJourneys = ['agendar-servicos-ago', 'consultar-contracheque', 'consultar-processo-sei', 'periodo-aquisitivo-ferias']
+    .map(id => JORNADAS.find(item => item.id === id))
+    .filter(item => item?.miniatura);
+  updateSpotlight();
   render();
   updateSuggestions();
 }
