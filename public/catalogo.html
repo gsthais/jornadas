@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f9fb" />
+  <meta name="description" content="Jornadas do usuário: orientações visuais, passo a passo, para acessar serviços públicos do Estado de Goiás." />
+  <title>Jornadas do Usuário | Guia de Serviços</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="/central.css" />
+  <script defer src="/busca.js"></script>
+  <script defer src="/catalogo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#jornadas">Ir para as jornadas</a>
+
+  <main id="inicio">
+    <div class="showcase container">
+      <header class="showcase-header">
+        <a href="#inicio" class="identity"><img src="/assets/favicon.svg" alt="" /> <span>Guia de Serviços <small>Goiás</small></span></a>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#inicio" aria-current="page">Início</a>
+          <a href="#jornadas">Jornadas</a>
+          <a href="#meu-progresso">Meu progresso</a>
+        </nav>
+        <a class="pill dark" href="https://www.go.gov.br/expresso">Portal Expresso <span data-icon="external"></span></a>
+      </header>
+
+      <nav class="side-nav" aria-label="Atalhos">
+        <a href="#inicio" aria-label="Início" title="Início"><span data-icon="home"></span></a>
+        <a href="#jornadas" aria-label="Catálogo" title="Catálogo"><span data-icon="grid"></span></a>
+        <button type="button" id="show-favorites" aria-label="Meus favoritos" title="Meus favoritos"><span data-icon="heart"></span></button>
+        <a href="#meu-progresso" aria-label="Progresso" title="Progresso"><span data-icon="check-circle"></span></a>
+      </nav>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Serviços de Goiás,<br><em>passo a passo.</em></h1>
+          <p>Encontre a jornada, confira as etapas e acesse o serviço oficial.</p>
+          <label class="search-field" for="hero-search">
+            <span data-icon="search"></span>
+            <input id="hero-search" type="search" autocomplete="off" placeholder="Qual serviço você procura?" aria-label="Buscar jornadas" />
+            <datalist id="search-suggestions"></datalist>
+            <kbd aria-hidden="true">Ctrl K</kbd>
+          </label>
+          <div class="hero-actions">
+            <a class="pill dark" href="#jornadas">Explorar jornadas <span data-icon="arrow-right"></span></a>
+            <button class="text-button" type="button" data-query="Agendamento">Agendamentos</button>
+          </div>
+        </div>
+        <div class="hero-artwork">
+          <div class="print-back" aria-hidden="true"></div>
+          <a class="print-frame" id="spotlight-image-link" href="/jornadas/agendar-servicos-ago">
+            <img id="spotlight-image" src="/assets/thumbs/agendar-servicos-ago.webp" alt="Jornada visual: Agendar serviços pelo AGO" />
+          </a>
+        </div>
+      </section>
+
+      <div class="showcase-panels">
+        <section class="spotlight-panel" aria-labelledby="spotlight-heading">
+          <div class="spotlight-copy" aria-live="polite">
+            <p class="panel-label">Jornada em destaque</p>
+            <h2 id="spotlight-heading">Agendar serviços pelo AGO</h2>
+            <a id="spotlight-link" href="/jornadas/agendar-servicos-ago">Ver orientação <span data-icon="arrow-right"></span></a>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" id="spotlight-prev" aria-label="Destaque anterior"><span data-icon="chevron-left"></span></button>
+            <button type="button" id="spotlight-next" aria-label="Próximo destaque"><span data-icon="chevron-right"></span></button>
+          </div>
+        </section>
+        <section class="shortcut-panel" aria-label="Categorias em destaque">
+          <button type="button" data-query="Contracheque"><span data-icon="file"></span><strong>Contracheque</strong></button>
+          <button type="button" data-query="SEI"><span data-icon="folder"></span><strong>Processos · SEI</strong></button>
+        </section>
+        <a class="progress-link" href="#meu-progresso"><span data-icon="check-circle"></span><strong>Meu progresso</strong><span>Acompanhar etapas lidas</span></a>
+      </div>
+    </div>
+
+    <section id="jornadas" tabindex="-1" class="explore container" aria-labelledby="explore-heading">
+      <div class="section-heading">
+        <h2 id="explore-heading">Serviços disponíveis</h2>
+        <div class="count-chip"><span data-icon="book-open" aria-hidden="true"></span><strong id="result-count">12</strong> <span id="result-unit">jornadas</span></div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="sidebar" aria-label="Filtros de jornadas">
+          <div class="filter-panel">
+            <div class="sidebar-head"><span data-icon="sliders"></span><strong>Categorias</strong></div>
+            <div id="sidebar-categories" class="sidebar-categories"></div>
+          </div>
+        </aside>
+
+        <div class="catalog-content">
+          <div class="catalog-toolbar">
+            <div id="category-chips" class="category-chips" aria-label="Categorias"></div>
+            <div class="sort-control"><span class="filter-field"><label for="sort-select">Ordenar</label><select id="sort-select" aria-label="Ordenar jornadas"><option value="featured">Em destaque</option><option value="az">A–Z</option><option value="category">Por categoria</option></select></span>
+          <span class="filter-field"><label for="need-select">Necessidade</label>
+          <select id="need-select"><option value="">Todas</option></select></span>
+          <button type="button" id="clear-history">Limpar histórico de busca</button></div>
+          </div>
+          <div id="active-query" class="active-query" hidden></div>
+          <p id="catalog-status" role="status">Carregando jornadas…</p><div class="card-grid" id="journey-grid" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon" data-icon="search"></span>
+            <h3>Nenhuma jornada encontrada</h3><p>Experimente outro termo ou limpe os filtros.</p>
+            <button id="clear-empty" class="primary-button">Limpar filtros <span data-icon="arrow-right"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <details id="meu-progresso" class="progress-panel container">
+      <summary><span><strong>Meu progresso de leitura</strong><output id="progress-count" aria-live="polite">0 jornadas lidas</output></span></summary>
+      <p>Seu progresso é salvo neste navegador.</p>
+      <ul class="milestones" id="milestones">
+        <li data-goal="1"><strong>Primeiros passos</strong><span>Leia 1 jornada</span></li>
+        <li data-goal="3"><strong>Explorador de serviços</strong><span>Leia 3 jornadas</span></li>
+        <li data-goal="6"><strong>Guia em dia</strong><span>Leia 6 jornadas</span></li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="footer-mark" data-icon="check-circle"></span><div><strong>Guia de Serviços</strong><span>Jornadas do Usuário • Goiás</span></div></div>
+      <p>Catálogo informativo. Para realizar os serviços, acesse os canais oficiais indicados em cada jornada.</p>
+      <a href="/cartas-de-servicos">Cartas de serviços</a>
+      <a href="#inicio">Voltar ao topo <span data-icon="arrow-up"></span></a>
+    </div>
+  </footer>
+
+  <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="viewer-backdrop" data-close="true"></div>
+    <div class="viewer-dialog">
+      <div class="viewer-topbar"><div class="viewer-title-area"><span id="viewer-category" class="viewer-category"></span><h2 id="viewer-title"></h2><p id="viewer-description"></p></div><button id="viewer-close" class="icon-button viewer-close" aria-label="Fechar visualização" title="Fechar (Esc)"><span data-icon="x"></span></button></div>
+      <div class="viewer-image-wrap" id="viewer-image-wrap"><img id="viewer-image" alt="" draggable="false" /></div>
+      <div class="viewer-footer"><div class="viewer-navigation"><button id="viewer-prev" class="icon-button" aria-label="Jornada anterior" title="Anterior (seta esquerda)"><span data-icon="chevron-left"></span></button><span id="viewer-position" aria-live="polite"></span><button id="viewer-next" class="icon-button" aria-label="Próxima jornada" title="Próxima (seta direita)"><span data-icon="chevron-right"></span></button></div><div class="viewer-actions"><div class="zoom-control" aria-label="Controle de zoom"><button id="zoom-out" aria-label="Diminuir zoom" title="Diminuir zoom"><span data-icon="minus"></span></button><span id="zoom-level">100%</span><button id="zoom-in" aria-label="Aumentar zoom" title="Aumentar zoom"><span data-icon="plus"></span></button></div><a id="viewer-open" class="outline-button" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span> Abrir imagem</a><a id="viewer-download" class="primary-button" download><span data-icon="download"></span> Baixar jornada</a></div></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
