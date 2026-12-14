@@ -87,3 +87,24 @@ test('troca o destaque com a arte original e atualiza o atalho da jornada', asyn
   await page.getByRole('button', { name: 'Destaque anterior' }).click();
   await expect(title).toHaveText('Agendar serviços pelo AGO');
 });
+
+test('assistente esclarece agendamento e usa a jornada para dúvidas de seguimento', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Pergunte ao guia' }).click();
+  const chat = page.getByRole('dialog', { name: 'Assistente de jornadas' });
+  const question = chat.getByRole('textbox', { name: 'Sua pergunta' });
+  await question.fill('Como fazer um agendamento?');
+  await question.press('Enter');
+  await expect(chat.getByText('Encontrei mais de uma jornada.', { exact: false })).toBeVisible();
+  await chat.getByRole('button', { name: 'Agendar atendimento no Vapt Vupt', exact: true }).click();
+  await expect(chat.getByRole('link', { name: /Ver jornada: .*Vapt Vupt/ })).toHaveAttribute('href', '/jornadas/agendar-vapt-vupt');
+  await question.fill('E posso entrar sem login?');
+  await question.press('Enter');
+  await expect(chat.locator('.assistant-message:not(.from-user)').last()).toContainText('sem login');
+  await question.fill('Qual é a taxa?');
+  await question.press('Enter');
+  await expect(chat.getByText('A jornada publicada não informa esse detalhe.', { exact: false })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(chat).not.toBeVisible();
+  await expect(page.getByRole('button', { name: 'Pergunte ao guia' })).toBeFocused();
+});

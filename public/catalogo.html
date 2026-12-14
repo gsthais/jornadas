@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/central.css" />
   <script defer src="/busca.js"></script>
   <script defer src="/catalogo.js"></script>
+  <script defer src="/assistente.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#jornadas">Ir para as jornadas</a>
@@ -45,7 +46,7 @@
         </div>
         <figure class="hero-artwork">
           <span class="photo-layer" aria-hidden="true"></span>
-          <img class="hero-photo" src="/assets/oficina-jornadas.webp" width="1300" height="731" alt="Pessoas colaborando diante de um quadro com notas adesivas" fetchpriority="high" />
+          <img class="hero-photo" src="/assets/atendimento-digital.webp" width="1300" height="867" alt="Pessoas consultando um celular e uma orientação impressa" fetchpriority="high" />
           <svg class="journey-line" viewBox="0 0 290 154" fill="none" aria-hidden="true">
             <path d="M3 113h91c30 0 28-56 58-56h70c23 0 27-29 27-53" stroke="currentColor" stroke-width="1.5"/>
             <circle cx="6" cy="113" r="5" fill="currentColor"/><circle cx="150" cy="57" r="6" fill="currentColor"/><circle cx="249" cy="7" r="5" fill="currentColor"/>
@@ -120,10 +121,34 @@
       <div class="footer-brand"><span class="footer-mark" data-icon="check-circle"></span><div><strong>Guia de Serviços</strong><span>Jornadas do Usuário • Goiás</span></div></div>
       <p>GEMOP · Secretaria de Estado da Administração de Goiás</p>
       <a href="/cartas-de-servicos">Cartas de serviços</a>
-      <a href="https://unsplash.com/photos/two-people-brainstorming-with-sticky-notes-on-wall-ynkz9cpyvzI/">Crédito da fotografia</a>
+      <a href="/assets/CREDITOS.md">Créditos de mídia</a>
       <a href="#inicio">Voltar ao topo <span data-icon="arrow-up"></span></a>
     </div>
   </footer>
+
+  <button class="assistant-trigger pill dark" id="open-assistant" type="button" aria-haspopup="dialog">
+    <span aria-hidden="true">✦</span> Pergunte ao guia
+  </button>
+  <dialog id="journey-assistant" aria-labelledby="assistant-title">
+    <header class="assistant-header">
+      <div><h2 id="assistant-title">Assistente de jornadas</h2><p>Orientações do catálogo de serviços de Goiás</p></div>
+      <form method="dialog"><button class="assistant-close" aria-label="Fechar assistente">×</button></form>
+    </header>
+    <div class="assistant-log" id="assistant-log" role="log" aria-live="polite">
+      <div class="assistant-message"><p>Sobre qual serviço você quer saber? Posso ajudar com etapas, documentos e links oficiais quando essas informações estão na jornada.</p></div>
+    </div>
+    <div class="assistant-suggestions" aria-label="Perguntas sugeridas">
+      <button type="button" data-prompt="Como consultar meu contracheque?">Consultar contracheque</button>
+      <button type="button" data-prompt="Como agendar no Vapt Vupt?">Agendar no Vapt Vupt</button>
+      <button type="button" data-prompt="Como consultar um processo no SEI?">Consultar processo no SEI</button>
+    </div>
+    <form class="assistant-form" id="assistant-form">
+      <label for="assistant-question" class="sr-only">Sua pergunta</label>
+      <input id="assistant-question" name="question" maxlength="350" placeholder="Digite sua pergunta" required />
+      <button class="pill dark" type="submit">Enviar</button>
+    </form>
+    <p class="assistant-privacy">Evite informar CPF, senhas ou dados pessoais.</p>
+  </dialog>
 
   <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
     <div class="viewer-backdrop" data-close="true"></div>
