@@ -351,3 +351,47 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   .hero-artwork .hero-photo, .hero-artwork .photo-layer { translate: none; }
   .hero-artwork .journey-line path, .journey-card { animation: none; }
 }
+
+.spotlight-track, .reading-meter { height: 4px; border-radius: 999px; background: #c4d1c2; overflow: hidden; }
+.spotlight-track { width: min(100%, 9rem); margin: .65rem 0 .75rem; }
+.reading-meter { height: 6px; margin: .65rem 0 1rem; }
+.spotlight-track > span, .reading-meter > span { display: block; height: 100%; width: 0; background: var(--deep); border-radius: inherit; }
+.spotlight-track > span { width: var(--slide-progress, 0%); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes section-glide {
+    from { translate: 0 24px; scale: .985; }
+    to { translate: 0 0; scale: 1; }
+  }
+  @keyframes gallery-open {
+    from { transform: translateY(26px) scale(.96); }
+    to { transform: translateY(0) scale(1); }
+  }
+  @keyframes badge-spring {
+    0% { scale: .94; }
+    62% { scale: 1.025; }
+    100% { scale: 1; }
+  }
+  @keyframes toast-spring {
+    from { transform: translateY(16px) scale(.92); }
+    70% { transform: translateY(-2px) scale(1.02); }
+    to { transform: translateY(0) scale(1); }
+  }
+  .hero-copy { animation: none; }
+  .hero-copy > * { animation: guide-arrive .65s cubic-bezier(.19,.8,.32,1) both; }
+  .hero-copy > p { animation-delay: .10s; }
+  .hero-copy > .search-field { animation-delay: .19s; }
+  .hero-copy > .hero-actions { animation-delay: .28s; }
+  .spotlight-track > span, .reading-meter > span { transition: width .55s cubic-bezier(.2,.75,.3,1); }
+  .viewer:not([hidden]) .viewer-dialog { animation: gallery-open .45s cubic-bezier(.18,.82,.28,1) both; }
+  .progress-panel[open] .milestones li[data-unlocked=true] { animation: badge-spring .55s cubic-bezier(.18,.82,.28,1) both; }
+  .toast:not([hidden]) { animation: toast-spring .38s ease-out both; }
+  .carousel-controls button, .assistant-trigger, .hero-actions .pill { transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+  .carousel-controls button:active, .assistant-trigger:active, .hero-actions .pill:active { transform: scale(.91); }
+  @supports (animation-timeline: view()) {
+    .institutional-strip, .spotlight-panel, .section-heading, .catalog-toolbar, .progress-panel {
+      animation: section-glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 82%;
+    }
+  }
+}

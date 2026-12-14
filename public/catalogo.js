@@ -169,9 +169,10 @@ function animateSpotlight(direction) {
   for (const element of [spotlightImageLink, $('spotlight-heading')]) {
     element.getAnimations().forEach(animation => animation.cancel());
     element.animate([
-      { transform: `translateX(${direction * 18}px) scale(.97)` },
+      { transform: `translateX(${direction * 38}px) scale(.95)` },
+      { transform: `translateX(${direction * -3}px) scale(1.01)`, offset: .76 },
       { transform: 'translateX(0) scale(1)' },
-    ], { duration: 380, easing: 'cubic-bezier(.18,.82,.28,1)' });
+    ], { duration: 560, easing: 'cubic-bezier(.18,.82,.28,1)' });
   }
 }
 
@@ -180,11 +181,13 @@ function updateSpotlight() {
   $('spotlight-prev').disabled = featuredJourneys.length < 2;
   $('spotlight-next').disabled = featuredJourneys.length < 2;
   if (!item) {
+    spotlight.style.setProperty('--slide-progress', '0%');
     $('spotlight-image-link').hidden = true;
     $('spotlight-link').hidden = true;
     $('spotlight-heading').textContent = 'Explore o catálogo';
     return;
   }
+  spotlight.style.setProperty('--slide-progress', ((featuredIndex + 1) / featuredJourneys.length * 100) + '%');
   $('spotlight-image-link').hidden = false;
   $('spotlight-link').hidden = false;
   const path = '/jornadas/' + item.id;
@@ -294,7 +297,25 @@ for (const search of [$('hero-search'), $('catalog-search')]) {
 }
 $('sort-select').addEventListener('change',e=>{state.sort=e.target.value;render();});
 $('category-chips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category, e.currentTarget);});
-$('journey-grid').addEventListener('click',e=>{const fav=e.target.closest('[data-favorite]');if(fav){const id=fav.dataset.favorite;toggleFavorite(id);document.querySelector(`[data-favorite="${id}"]`)?.focus();return;}const open=e.target.closest('[data-open]');if(open)openViewer(open.dataset.open);});
+$('journey-grid').addEventListener('click', event => {
+  const favorite = event.target.closest('[data-favorite]');
+  if (favorite) {
+    const id = favorite.dataset.favorite;
+    toggleFavorite(id);
+    const updated = document.querySelector(`[data-favorite="${id}"]`);
+    updated?.focus();
+    if (updated && !reduceMotion.matches) {
+      updated.querySelector('svg')?.animate([
+        { transform: 'scale(.75)' },
+        { transform: 'scale(1.32) rotate(-10deg)', offset: .42 },
+        { transform: 'scale(1) rotate(0deg)' },
+      ], { duration: 510, easing: 'cubic-bezier(.18,.8,.3,1)' });
+    }
+    return;
+  }
+  const open = event.target.closest('[data-open]');
+  if (open) openViewer(open.dataset.open);
+});
 document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{state.query=b.dataset.query;$('hero-search').value=state.query;state.category='todas';render();$('jornadas').scrollIntoView({behavior:'smooth'});}));
 $('clear-empty').addEventListener('click',()=>clearFilters());
 $('active-query').addEventListener('click',e=>{if(e.target.closest('#clear-query')){state.query='';$('hero-search').value='';render();}});
@@ -386,6 +407,7 @@ function renderProgress() {
         || (complete(read, 'principal', 1, 2) && complete(read, 'alternativo', 3, journey.etapasAlternativas));
     } catch { return false; }
   }).length;
+  $('reading-meter-fill').style.width = (JORNADAS.length ? total / JORNADAS.length * 100 : 0) + '%';
   $('progress-count').textContent = total + (total === 1 ? ' jornada lida' : ' jornadas lidas');
   document.querySelectorAll('#milestones [data-goal]').forEach(goal => {
     const unlocked = total >= Number(goal.dataset.goal);
