@@ -66,16 +66,14 @@ test('expõe o canal oficial e desbloqueia a primeira conquista após a leitura'
   await expect(page.getByText('Conquista desbloqueada', { exact: true })).toBeVisible();
 });
 
-test('consulta e marca as etapas no catálogo sem sair da página', async ({ page }) => {
+test('abre o passo a passo pela jornada, sem um segundo controle de etapas no catálogo', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#hero-search').fill('férias');
+  await page.locator('#catalog-search').fill('férias');
   const card = page.locator('.journey-card').filter({ has: page.getByRole('heading', { name: /período aquisitivo/i }) });
-  await card.getByText('Consultar etapas', { exact: true }).click();
-  await expect(card.locator('details')).toHaveAttribute('open', '');
-  for (const box of await card.getByRole('checkbox').all()) await box.check();
-  await expect(page.locator('#progress-count')).toHaveText('1 jornada lida');
-  await card.getByRole('button', { name: 'Ampliar imagem' }).click();
-  await expect(page.locator('#viewer')).toBeVisible();
+  await expect(card).toHaveCount(1);
+  await expect(card.getByText('Consultar etapas', { exact: true })).toHaveCount(0);
+  await card.getByRole('link', { name: /Ver jornada/ }).click();
+  await expect(page.getByRole('heading', { name: 'Passo a passo' })).toBeVisible();
 });
 
 test('troca o destaque com a arte original e atualiza o atalho da jornada', async ({ page }) => {
