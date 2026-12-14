@@ -265,7 +265,7 @@ async function loadCatalog() {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = String(index + 1);
-    button.setAttribute('aria-label', 'Destacar: ' + item.titulo);
+    button.setAttribute('aria-label', 'Destacar: ' + item.titulo + ' · ' + (index + 1));
     button.addEventListener('click', () => {
       if (featuredIndex === index) return;
       const direction = Math.sign(index - featuredIndex);
