@@ -1,4 +1,6 @@
 'use client';
+
+import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
 function readSelection(key: string): string[] {
@@ -92,13 +94,16 @@ export function Steps({ slug, stages, start = 1, branch = 'principal' }: {
   const count = ids.filter(id => values.includes(id)).length;
   return <>
     <div className="reading-progress">
-      <progress value={count} max={stages.length} aria-label="Progresso de leitura" />
+      <progress className="reading-progress-native" value={count} max={stages.length} aria-label="Progresso de leitura" />
+      <div className="reading-progress-track" aria-hidden="true">
+        <span style={{ width: (stages.length ? count / stages.length * 100 : 0) + '%' }} />
+      </div>
       <span role="status">{count} de {stages.length} etapas lidas</span>
     </div>
     <ol className="steps" start={start}>
     {stages.map(([title, text, target], index) => {
       const id = ids[index];
-      return <li key={id} id={id} tabIndex={-1} data-step={index + start}>
+      return <li key={id} id={id} tabIndex={-1} data-step={index + start} style={{ '--step-delay': Math.min(index, 7) * 62 + 'ms' } as CSSProperties}>
         <h4>{title}</h4><p>{text}</p>
         {target && <p><a href={`#${branch}-${target}`}>Ir para a etapa {target}</a></p>}
         <label><input type="checkbox" checked={values.includes(id)} onChange={() => toggle(id)} /> Marcar etapa {index + start} como lida</label>

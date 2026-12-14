@@ -75,7 +75,7 @@ function getVisible() {
 }
 function card(j) {
   const cat=categoryFor(j.categoria); const fav=favorites.has(j.id);
-  return `<article class="journey-card">
+  return `<article class="journey-card" data-journey-id="${esc(j.id)}">
       ${j.miniatura ? `<a class="catalog-thumb" href="/jornadas/${j.id}" aria-label="Ver imagem da jornada: ${esc(j.titulo)}"><img src="${esc(j.miniatura)}" alt="" loading="lazy" /></a>` : ''}
       <div class="card-content"><div class="card-meta"><span>${esc(cat.nome)}</span><span class="meta-dot"></span><span class="step-meta">${j.passos} etapas</span></div>
       <h3>${esc(j.titulo)}</h3><p>${esc(j.descricao)}</p>
@@ -91,7 +91,11 @@ function card(j) {
         </div>
       </div></article>`;
 }
-function render() {
+function render(reposition = false) {
+  const grid = $('journey-grid');
+  const previousCards = reposition && !reduceMotion.matches
+    ? new Map([...grid.children].map(element => [element.dataset.journeyId, element.getBoundingClientRect()]))
+    : null;
   state.visible=getVisible();
   if ($('catalog-search').value !== state.query) $('catalog-search').value = state.query;
   renderProgress();
@@ -100,7 +104,22 @@ function render() {
   $('journey-grid').querySelectorAll('.journey-card').forEach((element, index) => {
     element.style.setProperty('--card-delay', Math.min(index, 7) * 36 + 'ms');
   });
-  $('journey-grid').hidden=state.visible.length===0;
+  grid.hidden = state.visible.length === 0;
+  if (previousCards) {
+    for (const element of grid.children) {
+      const previous = previousCards.get(element.dataset.journeyId);
+      if (!previous) continue;
+      const current = element.getBoundingClientRect();
+      const x = previous.left - current.left;
+      const y = previous.top - current.top;
+      if (Math.abs(x) < 2 && Math.abs(y) < 2) continue;
+      if (Math.abs(y) > innerHeight) continue;
+      element.animate([
+        { transform: `translate(${x}px, ${y}px)` },
+        { transform: 'translate(0, 0)' },
+      ], { duration: 520, easing: 'cubic-bezier(.2,.75,.25,1)' });
+    }
+  }
   $('empty-state').hidden=state.visible.length!==0;
   $('result-count').textContent=state.visible.length;
   $('result-unit').textContent=state.visible.length===1?'jornada':'jornadas';
@@ -110,7 +129,7 @@ function render() {
 }
 function changeCategory(category, container) {
   state.category=category;
-  render();
+  render(true);
   container.querySelector(`[data-category="${category}"]`)?.focus();
 }
 function clearFilters(){state.category='todas';state.need='';$('need-select').value='';state.query='';$('hero-search').value='';render();}
@@ -295,7 +314,7 @@ for (const search of [$('hero-search'), $('catalog-search')]) {
     updateSuggestions();
   });
 }
-$('sort-select').addEventListener('change',e=>{state.sort=e.target.value;render();});
+$('sort-select').addEventListener('change',e=>{state.sort=e.target.value;render(true);});
 $('category-chips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category, e.currentTarget);});
 $('journey-grid').addEventListener('click', event => {
   const favorite = event.target.closest('[data-favorite]');
