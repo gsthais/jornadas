@@ -126,3 +126,21 @@ test('troca o destaque por teclado, seleção direta e gesto sem abrir o link', 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.journey-card').first()).toHaveCSS('animation-name', 'none');
 });
+
+test('demonstração pausa, muda de cena e mantém a navegação acessível', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Ver o guia em ação' }).click();
+  const tour = page.getByRole('dialog', { name: 'O guia em ação' });
+  await expect(tour.getByRole('heading', { name: 'Encontre o serviço' })).toBeVisible();
+  await tour.getByRole('button', { name: 'Pausar' }).click();
+  await expect(tour.getByRole('button', { name: 'Reproduzir' })).toBeVisible();
+  await tour.getByRole('button', { name: 'Próxima' }).click();
+  await expect(tour.getByRole('heading', { name: 'Abra a sua jornada' })).toBeVisible();
+  await tour.getByRole('button', { name: 'Próxima' }).click();
+  await expect(tour.getByRole('link', { name: 'Abrir jornada de agendamento' })).toHaveAttribute('href', '/jornadas/agendar-servicos-ago');
+  await page.keyboard.press('Escape');
+  await expect(tour).not.toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Ver o guia em ação' }).click();
+  await expect(tour.getByRole('button', { name: 'Reproduzir' })).toBeVisible();
+});

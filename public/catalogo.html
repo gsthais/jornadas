@@ -12,6 +12,7 @@
   <script defer src="/busca.js"></script>
   <script defer src="/catalogo.js"></script>
   <script defer src="/assistente.js"></script>
+  <script defer src="/demonstracao.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#jornadas">Ir para as jornadas</a>
@@ -42,6 +43,9 @@
           <div class="hero-actions">
             <a class="pill dark" href="#jornadas">Explorar jornadas <span data-icon="arrow-right"></span></a>
             <button class="text-button" type="button" data-query="Agendamento">Agendamentos</button>
+            <button class="tour-trigger" id="open-tour" type="button" aria-haspopup="dialog">
+              <span aria-hidden="true">▶</span> Ver o guia em ação
+            </button>
           </div>
         </div>
         <figure class="hero-artwork">
@@ -128,6 +132,46 @@
       <a href="#inicio">Voltar ao topo <span data-icon="arrow-up"></span></a>
     </div>
   </footer>
+
+  <dialog id="guide-tour" aria-labelledby="tour-title">
+    <header class="tour-header">
+      <div><h2 id="tour-title">O guia em ação</h2><p>Da busca ao serviço oficial, em três cenas.</p></div>
+      <form method="dialog"><button type="submit" aria-label="Fechar demonstração">×</button></form>
+    </header>
+    <div class="tour-stage" id="tour-stage" data-playing="false">
+      <section class="tour-scene tour-search" aria-labelledby="tour-search-title">
+        <div class="tour-copy"><h3 id="tour-search-title">Encontre o serviço</h3><p>Digite o nome do que você precisa na busca do catálogo.</p></div>
+        <div class="tour-visual" aria-hidden="true">
+          <div class="tour-search-box"><span data-icon="search"></span><strong>Agendamento</strong></div>
+          <div class="tour-result"><span data-icon="arrow-right"></span><strong>Agendar serviços pelo AGO</strong></div>
+          <div class="tour-result second"><span data-icon="arrow-right"></span><strong>Agendar atendimento no Vapt Vupt</strong></div>
+          <span class="tour-pointer" data-icon="arrow-up"></span>
+        </div>
+      </section>
+      <section class="tour-scene tour-steps" aria-labelledby="tour-steps-title" hidden>
+        <div class="tour-copy"><h3 id="tour-steps-title">Abra a sua jornada</h3><p>Veja a orientação e marque o que já leu. Seu progresso fica neste navegador.</p></div>
+        <div class="tour-visual" aria-hidden="true">
+          <ol class="tour-checklist"><li>Entre no portal</li><li>Escolha como entrar</li><li>Inicie o agendamento</li></ol>
+          <div class="tour-demo-meter"><span></span></div>
+        </div>
+      </section>
+      <section class="tour-scene tour-official" aria-labelledby="tour-official-title" hidden>
+        <div class="tour-copy"><h3 id="tour-official-title">Siga para o canal oficial</h3><p>A orientação termina com um link direto para o serviço.</p><a class="pill dark" href="/jornadas/agendar-servicos-ago">Abrir jornada de agendamento <span data-icon="arrow-right"></span></a></div>
+        <div class="tour-visual" aria-hidden="true">
+          <div class="tour-orbits"><span></span><span></span><strong data-icon="external"></strong></div>
+        </div>
+      </section>
+    </div>
+    <footer class="tour-controls">
+      <progress id="tour-progress" max="15000" value="0" aria-label="Progresso da demonstração"></progress>
+      <div class="tour-controls-row">
+        <button type="button" id="tour-previous">Anterior</button>
+        <button type="button" id="tour-play">Pausar</button>
+        <output id="tour-position" aria-live="polite">Cena 1 de 3</output>
+        <button type="button" id="tour-next">Próxima</button>
+      </div>
+    </footer>
+  </dialog>
 
   <button class="assistant-trigger pill dark" id="open-assistant" type="button" aria-haspopup="dialog">
     <span aria-hidden="true">✦</span> Pergunte ao guia
