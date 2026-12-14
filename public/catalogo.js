@@ -97,6 +97,9 @@ function render() {
   renderProgress();
   buildCategories();
   $('journey-grid').innerHTML=state.visible.map(card).join('');
+  $('journey-grid').querySelectorAll('.journey-card').forEach((element, index) => {
+    element.style.setProperty('--card-delay', Math.min(index, 7) * 36 + 'ms');
+  });
   $('journey-grid').hidden=state.visible.length===0;
   $('empty-state').hidden=state.visible.length!==0;
   $('result-count').textContent=state.visible.length;
@@ -157,6 +160,21 @@ function setZoom(value){state.zoom=Math.min(2.5,Math.max(.7,Math.round(value*10)
 let featuredJourneys = [];
 let featuredIndex = 0;
 
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const spotlight = $('spotlight');
+const spotlightImageLink = $('spotlight-image-link');
+
+function animateSpotlight(direction) {
+  if (reduceMotion.matches) return;
+  for (const element of [spotlightImageLink, $('spotlight-heading')]) {
+    element.getAnimations().forEach(animation => animation.cancel());
+    element.animate([
+      { transform: `translateX(${direction * 18}px) scale(.97)` },
+      { transform: 'translateX(0) scale(1)' },
+    ], { duration: 380, easing: 'cubic-bezier(.18,.82,.28,1)' });
+  }
+}
+
 function updateSpotlight() {
   const item = featuredJourneys[featuredIndex];
   $('spotlight-prev').disabled = featuredJourneys.length < 2;
@@ -175,16 +193,58 @@ function updateSpotlight() {
   $('spotlight-heading').textContent = item.titulo;
   $('spotlight-image').src = item.miniatura;
   $('spotlight-image').alt = 'Jornada visual: ' + item.titulo;
+  $('spotlight-selectors').querySelectorAll('button').forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(index === featuredIndex));
+  });
 }
 
 function moveSpotlight(direction) {
   if (featuredJourneys.length < 2) return;
   featuredIndex = (featuredIndex + direction + featuredJourneys.length) % featuredJourneys.length;
   updateSpotlight();
+  animateSpotlight(direction);
 }
 
 $('spotlight-prev').addEventListener('click', () => moveSpotlight(-1));
 $('spotlight-next').addEventListener('click', () => moveSpotlight(1));
+spotlight.addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || featuredJourneys.length < 2) return;
+  event.preventDefault();
+  moveSpotlight(event.key === 'ArrowRight' ? 1 : -1);
+});
+
+let touchStart;
+let swipeTime = -Infinity;
+spotlightImageLink.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch') touchStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+});
+spotlightImageLink.addEventListener('pointercancel', () => { touchStart = undefined; });
+spotlightImageLink.addEventListener('pointerup', event => {
+  if (touchStart?.id !== event.pointerId) return;
+  const dx = event.clientX - touchStart.x;
+  const dy = event.clientY - touchStart.y;
+  touchStart = undefined;
+  if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.4 && featuredJourneys.length > 1) {
+    swipeTime = performance.now();
+    moveSpotlight(dx < 0 ? 1 : -1);
+  }
+});
+spotlightImageLink.addEventListener('click', event => {
+  if (event.detail && performance.now() - swipeTime < 450) event.preventDefault();
+});
+
+const artwork = document.querySelector('.hero-artwork');
+artwork.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
+  const bounds = artwork.getBoundingClientRect();
+  artwork.style.setProperty('--art-x', ((event.clientX - bounds.left) / bounds.width - .5) * 23 + 'px');
+  artwork.style.setProperty('--art-y', ((event.clientY - bounds.top) / bounds.height - .5) * 18 + 'px');
+});
+artwork.addEventListener('pointerleave', () => {
+  artwork.style.removeProperty('--art-x');
+  artwork.style.removeProperty('--art-y');
+});
+
 putIcons();
 const catalogStatus = $('catalog-status');
 async function loadCatalog() {
@@ -201,6 +261,20 @@ async function loadCatalog() {
   featuredJourneys = ['agendar-servicos-ago', 'consultar-contracheque', 'consultar-processo-sei', 'periodo-aquisitivo-ferias']
     .map(id => JORNADAS.find(item => item.id === id))
     .filter(item => item?.miniatura);
+  $('spotlight-selectors').replaceChildren(...featuredJourneys.map((item, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = String(index + 1);
+    button.setAttribute('aria-label', 'Destacar: ' + item.titulo);
+    button.addEventListener('click', () => {
+      if (featuredIndex === index) return;
+      const direction = Math.sign(index - featuredIndex);
+      featuredIndex = index;
+      updateSpotlight();
+      animateSpotlight(direction);
+    });
+    return button;
+  }));
   updateSpotlight();
   $('mapped-count').textContent = JORNADAS.length;
   $('category-total').textContent = new Set(JORNADAS.map(item => item.categoria)).size;

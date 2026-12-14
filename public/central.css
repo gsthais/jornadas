@@ -305,3 +305,49 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   .hero-copy, .hero-artwork, #journey-assistant[open], .assistant-message { animation: none; }
   .journey-card:hover { transform: none; }
 }
+
+@keyframes journey-card-arrive {
+  from { translate: 0 18px; scale: .985; }
+  to { translate: 0 0; scale: 1; }
+}
+@keyframes spotlight-line-draw {
+  from { stroke-dashoffset: 380; }
+  to { stroke-dashoffset: 0; }
+}
+.hero-artwork .hero-photo {
+  translate: var(--art-x, 0px) var(--art-y, 0px);
+  transition: translate .24s ease-out;
+}
+.hero-artwork .photo-layer {
+  translate: calc(var(--art-x, 0px) * -.42) calc(var(--art-y, 0px) * -.42);
+  transition: translate .33s ease-out;
+}
+.hero-artwork .journey-line path { stroke-dasharray: 380; animation: spotlight-line-draw 1.15s .25s ease-out both; }
+.spotlight-panel {
+  grid-template-columns: clamp(8rem, 25vw, 20rem) minmax(0, 1fr) auto;
+  gap: clamp(.8rem, 3vw, 2rem);
+  background: #e5ecdf;
+  padding: clamp(.8rem, 2.5vw, 1.5rem);
+  border: 1px solid #c8d5c8;
+  border-radius: var(--radius-lg);
+}
+.spotlight-image-link { touch-action: pan-y; }
+.spotlight-panel h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.24rem, 2.6vw, 2.2rem); }
+.spotlight-selectors { display: flex; flex-wrap: wrap; gap: .3rem; margin: .55rem 0; }
+.spotlight-selectors:empty { display: none; }
+.spotlight-selectors button {
+  min-width: 36px; min-height: 36px; display: grid; place-items: center;
+  background: #f6f8f2; color: var(--forest); border: 1px solid #aab9ab;
+  font-size: .8rem; font-weight: 750; border-radius: .5rem;
+}
+.spotlight-selectors button[aria-pressed=true], .spotlight-selectors button:hover { background: var(--forest); color: white; }
+.journey-card { animation: journey-card-arrive .31s var(--card-delay, 0ms) cubic-bezier(.18,.82,.28,1) both; }
+@media (max-width: 680px) {
+  .spotlight-panel { grid-template-columns: minmax(0,1fr) auto; }
+  .spotlight-image-link { width: 100%; max-width: none; }
+  .spotlight-image-link img { max-height: 193px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-artwork .hero-photo, .hero-artwork .photo-layer { translate: none; }
+  .hero-artwork .journey-line path, .journey-card { animation: none; }
+}

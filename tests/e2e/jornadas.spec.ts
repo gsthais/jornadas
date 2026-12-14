@@ -108,3 +108,21 @@ test('assistente esclarece agendamento e usa a jornada para dúvidas de seguimen
   await expect(chat).not.toBeVisible();
   await expect(page.getByRole('button', { name: 'Pergunte ao guia' })).toBeFocused();
 });
+
+test('troca o destaque por teclado, seleção direta e gesto sem abrir o link', async ({ page }) => {
+  await page.goto('/');
+  const image = page.locator('#spotlight-image-link');
+  const heading = page.locator('#spotlight-heading');
+  await expect(page.getByRole('button', { name: 'Próximo destaque' })).toBeEnabled();
+  await image.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(heading).toHaveText('Consultar contracheque');
+  await page.getByRole('button', { name: 'Destacar: Consultar processo no SEI' }).click();
+  await expect(heading).toHaveText('Consultar processo no SEI');
+  await image.dispatchEvent('pointerdown', { pointerType: 'touch', pointerId: 1, clientX: 140, clientY: 20 });
+  await image.dispatchEvent('pointerup', { pointerType: 'touch', pointerId: 1, clientX: 70, clientY: 22 });
+  await expect(heading).toHaveText(/período aquisitivo/i);
+  await expect(page).toHaveURL(/\/$/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.journey-card').first()).toHaveCSS('animation-name', 'none');
+});
