@@ -184,42 +184,22 @@
       <div><h2 id="tour-title">O guia em ação</h2><p>Veja como agendar no Vapt Vupt, da busca até o Portal Expresso.</p></div>
       <form method="dialog"><button type="submit" aria-label="Fechar demonstração">×</button></form>
     </header>
-    <div class="tour-stage" id="tour-stage" data-playing="false">
-      <section class="tour-scene tour-search" aria-labelledby="tour-search-title">
-        <div class="tour-copy"><h3 id="tour-search-title">Encontre o serviço</h3><p>Digite “Vapt Vupt” no catálogo e abra a jornada de atendimento presencial.</p></div>
-        <div class="tour-visual" aria-hidden="true">
-          <div class="tour-search-box"><span data-icon="search"></span><strong>Vapt Vupt</strong></div>
-          <div class="tour-result"><span data-icon="arrow-right"></span><strong>Agendar atendimento no Vapt Vupt</strong></div>
-          <span class="tour-pointer" data-icon="arrow-up"></span>
-        </div>
-      </section>
-      <section class="tour-scene tour-steps" aria-labelledby="tour-steps-title" hidden>
-        <div class="tour-copy"><h3 id="tour-steps-title">Abra a sua jornada</h3><p>Veja o que fazer antes de abrir o serviço. Nesta jornada, você pode entrar com gov.br, ID Goiás ou sem login.</p></div>
-        <div class="tour-visual" aria-hidden="true">
-          <ol class="tour-checklist"><li>Escolha como entrar</li><li>Selecione unidade, data e horário</li><li>Confira e conclua o agendamento</li></ol>
-          <div class="tour-demo-meter"><span></span></div>
-        </div>
-      </section>
-      <section class="tour-scene tour-official" aria-labelledby="tour-official-title" hidden>
-        <div class="tour-copy"><h3 id="tour-official-title">Siga para o canal oficial</h3><p>Na jornada, clique em “Acessar serviço oficial”. No Portal Expresso, use “Acessar” para iniciar o agendamento.</p><a class="pill dark" href="/jornadas/agendar-vapt-vupt">Abrir jornada de agendamento <span data-icon="arrow-right"></span></a></div>
-        <div class="tour-visual" aria-hidden="true">
-          <div class="journey-browser tour-portal">
-            <div class="browser-address"><span>go.gov.br</span></div>
-            <img src="/assets/portal-expresso-cabecalho.webp" width="1100" height="136" alt="" />
-            <div class="browser-content"><strong>Agendar atendimento no Vapt Vupt</strong><span class="illustration-cta">Acessar <span data-icon="external"></span></span></div>
-          </div>
-          <span class="tour-pointer" data-icon="arrow-up"></span>
-        </div>
-      </section>
+    <div class="tour-media">
+      <video id="tour-video" controls playsinline preload="none" poster="/assets/video-expresso-poster.webp" aria-label="Vídeo sobre a jornada de agendamento no Vapt Vupt">
+        <source src="/assets/video-expresso.mp4" type="video/mp4" />
+        <track kind="captions" src="/assets/video-expresso.vtt" srclang="pt-BR" label="Português (Brasil)" default />
+        <a href="/assets/video-expresso.mp4">Baixar o vídeo</a>
+      </video>
     </div>
     <footer class="tour-controls">
-      <progress id="tour-progress" max="24000" value="0" aria-label="Progresso da demonstração"></progress>
-      <div class="tour-controls-row">
-        <button type="button" id="tour-previous">Anterior</button>
-        <button type="button" id="tour-play">Pausar</button>
-        <output id="tour-position" aria-live="polite">Cena 1 de 3</output>
-        <button type="button" id="tour-next">Próxima</button>
-      </div>
+      <a class="pill dark" href="/jornadas/agendar-vapt-vupt">Abrir jornada de agendamento <span data-icon="arrow-right"></span></a>
+      <details class="tour-transcript">
+        <summary>Ler transcrição</summary>
+        <p><strong>Visitante</strong> — Como eu agendo um atendimento no Vapt Vupt?</p>
+        <p><strong>Guia</strong> — Busque Vapt Vupt no guia. Abra a jornada e veja como escolher unidade, data e horário.</p>
+        <p><strong>Guia</strong> — Clique em Acessar serviço oficial. Quando o Portal Expresso abrir, selecione Acessar.</p>
+        <p><strong>Visitante</strong> — Agora é só seguir os passos no portal e conferir os dados antes de concluir.</p>
+      </details>
     </footer>
   </dialog>
 

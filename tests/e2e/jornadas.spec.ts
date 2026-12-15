@@ -127,22 +127,19 @@ test('troca o destaque por teclado, seleção direta e gesto sem abrir o link', 
   await expect(page.locator('.journey-card').first()).toHaveCSS('animation-name', 'none');
 });
 
-test('demonstração pausa, muda de cena e mantém a navegação acessível', async ({ page }) => {
+test('vídeo da jornada tem controles, legendas e transcrição', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Assistir à demonstração' }).click();
   const tour = page.getByRole('dialog', { name: 'O guia em ação' });
-  await expect(tour.getByRole('heading', { name: 'Encontre o serviço' })).toBeVisible();
-  await tour.getByRole('button', { name: 'Pausar' }).click();
-  await expect(tour.getByRole('button', { name: 'Reproduzir' })).toBeVisible();
-  await tour.getByRole('button', { name: 'Próxima' }).click();
-  await expect(tour.getByRole('heading', { name: 'Abra a sua jornada' })).toBeVisible();
-  await tour.getByRole('button', { name: 'Próxima' }).click();
+  const video = tour.locator('video');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('controls', '');
+  await expect(video.locator('track')).toHaveAttribute('srclang', 'pt-BR');
+  await tour.getByText('Ler transcrição').click();
+  await expect(tour.getByText(/Quando o Portal Expresso abrir/)).toBeVisible();
   await expect(tour.getByRole('link', { name: 'Abrir jornada de agendamento' })).toHaveAttribute('href', '/jornadas/agendar-vapt-vupt');
   await page.keyboard.press('Escape');
   await expect(tour).not.toBeVisible();
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.getByRole('button', { name: 'Assistir à demonstração' }).click();
-  await expect(tour.getByRole('button', { name: 'Reproduzir' })).toBeVisible();
 });
 
 test('o percurso animado aparece na abertura e pode ser repetido', async ({ page }) => {
