@@ -306,8 +306,8 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
 }
 
 @keyframes journey-card-arrive {
-  from { translate: 0 18px; scale: .985; }
-  to { translate: 0 0; scale: 1; }
+  from { opacity: .15; translate: 0 32px; scale: .96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
 }
 .hero-artwork .hero-photo {
   translate: var(--art-x, 0px) var(--art-y, 0px);
@@ -335,7 +335,19 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   font-size: .8rem; font-weight: 750; border-radius: .5rem;
 }
 .spotlight-selectors button[aria-pressed=true], .spotlight-selectors button:hover { background: var(--forest); color: white; }
-.journey-card { animation: journey-card-arrive .31s var(--card-delay, 0ms) cubic-bezier(.18,.82,.28,1) both; }
+@media (prefers-reduced-motion: no-preference) {
+  .journey-card.card-arriving {
+    animation: journey-card-arrive .58s var(--card-delay, 0ms) cubic-bezier(.18,.82,.28,1) backwards;
+  }
+  .catalog-thumb img { transition: scale .45s cubic-bezier(.2,.75,.25,1); }
+  .card-open svg { transition: translate .24s ease; }
+  .catalog-thumb:focus-visible img { scale: 1.075; }
+  .card-open:focus-visible svg { translate: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .journey-card:hover .catalog-thumb img { scale: 1.075; }
+  .card-open:hover svg { translate: 4px; }
+}
 @media (max-width: 680px) {
   .spotlight-panel { grid-template-columns: minmax(0,1fr) auto; }
   .spotlight-image-link { width: 100%; max-width: none; }

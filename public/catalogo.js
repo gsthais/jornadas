@@ -91,29 +91,39 @@ function card(j) {
         </div>
       </div></article>`;
 }
-function render(reposition = false) {
+const cardReveal = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    cardReveal.unobserve(target);
+    if (!target.isConnected || reduceMotion.matches) continue;
+    target.classList.add('card-arriving');
+  }
+}, { threshold: .12 });
+
+function render() {
   const grid = $('journey-grid');
-  const previousCards = reposition && !reduceMotion.matches
-    ? new Map([...grid.children].map(element => [element.dataset.journeyId, element.getBoundingClientRect()]))
-    : null;
-  state.visible=getVisible();
+  const previousCards = new Map(
+    [...grid.children].map(element => [element.dataset.journeyId, element.getBoundingClientRect()])
+  );
+  state.visible = getVisible();
   if ($('catalog-search').value !== state.query) $('catalog-search').value = state.query;
   renderProgress();
   buildCategories();
-  $('journey-grid').innerHTML=state.visible.map(card).join('');
-  $('journey-grid').querySelectorAll('.journey-card').forEach((element, index) => {
-    element.style.setProperty('--card-delay', Math.min(index, 7) * 36 + 'ms');
-  });
+  cardReveal.disconnect();
+  grid.innerHTML = state.visible.map(card).join('');
   grid.hidden = state.visible.length === 0;
-  if (previousCards) {
-    for (const element of grid.children) {
+  if (!reduceMotion.matches) {
+    for (const [index, element] of [...grid.children].entries()) {
       const previous = previousCards.get(element.dataset.journeyId);
-      if (!previous) continue;
       const current = element.getBoundingClientRect();
+      if (!previous || previous.top >= innerHeight || previous.bottom <= 0) {
+        element.style.setProperty('--card-delay', (index % 3) * 85 + 'ms');
+        cardReveal.observe(element);
+        continue;
+      }
       const x = previous.left - current.left;
       const y = previous.top - current.top;
-      if (Math.abs(x) < 2 && Math.abs(y) < 2) continue;
-      if (Math.abs(y) > innerHeight) continue;
+      if (Math.hypot(x, y) < 2 || Math.abs(y) > innerHeight) continue;
       element.animate([
         { transform: `translate(${x}px, ${y}px)` },
         { transform: 'translate(0, 0)' },
@@ -129,7 +139,7 @@ function render(reposition = false) {
 }
 function changeCategory(category, container) {
   state.category=category;
-  render(true);
+  render();
   container.querySelector(`[data-category="${category}"]`)?.focus();
 }
 function clearFilters(){state.category='todas';state.need='';$('need-select').value='';state.query='';$('hero-search').value='';render();}
@@ -322,7 +332,7 @@ for (const search of [$('hero-search'), $('catalog-search')]) {
     updateSuggestions();
   });
 }
-$('sort-select').addEventListener('change',e=>{state.sort=e.target.value;render(true);});
+$('sort-select').addEventListener('change',e=>{state.sort=e.target.value;render();});
 $('category-chips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)changeCategory(b.dataset.category, e.currentTarget);});
 $('journey-grid').addEventListener('click', event => {
   const favorite = event.target.closest('[data-favorite]');
