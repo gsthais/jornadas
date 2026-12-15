@@ -50,10 +50,20 @@
         <figure class="hero-artwork">
           <span class="photo-layer" aria-hidden="true"></span>
           <img class="hero-photo" src="/assets/atendimento-digital.webp" width="1300" height="867" alt="Pessoas consultando um celular e uma orientação impressa" fetchpriority="high" />
-          <svg class="journey-line" viewBox="0 0 290 154" fill="none" aria-hidden="true">
-            <path d="M3 113h91c30 0 28-56 58-56h70c23 0 27-29 27-53" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="6" cy="113" r="5" fill="currentColor"/><circle cx="150" cy="57" r="6" fill="currentColor"/><circle cx="249" cy="7" r="5" fill="currentColor"/>
-          </svg>
+          <div class="hero-route route-playing" id="hero-route">
+            <div class="hero-route-top">
+              <strong>Do início ao serviço</strong>
+              <button type="button" id="replay-hero-route" aria-label="Repetir animação dos três passos" title="Repetir animação">↻</button>
+            </div>
+            <div class="hero-route-map">
+              <div class="hero-route-track" aria-hidden="true"><span></span><i></i></div>
+              <ol aria-label="Passos para usar o guia">
+                <li><span class="hero-route-node" aria-hidden="true"><span data-icon="search"></span></span><span>Buscar</span></li>
+                <li><span class="hero-route-node" aria-hidden="true"><span data-icon="book-open"></span></span><span>Ler</span></li>
+                <li><span class="hero-route-node" aria-hidden="true"><span data-icon="external"></span></span><span>Acessar</span></li>
+              </ol>
+            </div>
+          </div>
         </figure>
       </section>
 

@@ -267,6 +267,14 @@ artwork.addEventListener('pointerleave', () => {
   artwork.style.removeProperty('--art-y');
 });
 
+const heroRoute = $('hero-route');
+$('replay-hero-route').addEventListener('click', () => {
+  if (reduceMotion.matches) return;
+  heroRoute.classList.remove('route-playing');
+  void heroRoute.offsetWidth;
+  heroRoute.classList.add('route-playing');
+});
+
 putIcons();
 const catalogStatus = $('catalog-status');
 async function loadCatalog() {

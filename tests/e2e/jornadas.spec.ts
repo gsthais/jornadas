@@ -144,3 +144,19 @@ test('demonstração pausa, muda de cena e mantém a navegação acessível', as
   await page.getByRole('button', { name: 'Ver o guia em ação' }).click();
   await expect(tour.getByRole('button', { name: 'Reproduzir' })).toBeVisible();
 });
+
+test('o percurso animado aparece na abertura e pode ser repetido', async ({ page }) => {
+  await page.goto('/');
+  const route = page.locator('#hero-route');
+  const track = route.locator('.hero-route-track > span');
+  await expect(route.getByRole('listitem')).toHaveText(['Buscar', 'Ler', 'Acessar']);
+  await expect(track).toHaveCSS('animation-name', 'route-draw');
+  await track.evaluate(async element => {
+    await Promise.all(element.getAnimations().map(animation => animation.finished));
+  });
+  await page.getByRole('button', { name: 'Repetir animação dos três passos' }).click();
+  await expect.poll(() => track.evaluate(element => element.getAnimations()[0]?.playState)).toBe('running');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(track).toHaveCSS('animation-name', 'none');
+  await expect(route.getByRole('listitem')).toHaveCount(3);
+});
