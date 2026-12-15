@@ -18,7 +18,7 @@ beforeAll(async () => {
       $$ select nullif(current_setting('request.jwt.claim.sub', true),'')::uuid $$;
     grant usage on schema auth to authenticated;
   `);
-  for (const path of ['migrations/202612010001_central.sql','migrations/202612010002_gestao.sql','migrations/202612010003_comparacoes.sql','seed.sql']) {
+  for (const path of ['migrations/202612010001_central.sql','migrations/202612010002_gestao.sql','migrations/202612010003_comparacoes.sql','migrations/202612010004_sugestoes.sql','seed.sql']) {
     await db.exec(await readFile('supabase/' + path, 'utf8'));
   }
   await db.exec(`
@@ -90,4 +90,19 @@ it('protege evidências internas mesmo quando um comparativo é publicado', asyn
   const { rows } = await db.query('select * from public.published_comparison($1)', [selected]);
   expect(rows[0]).toHaveProperty('expected_benefits', 'Estimado');
   expect(rows[0]).not.toHaveProperty('evidence');
+});
+
+it('registra sugestões sem expor o conteúdo ao público e limita envios', async () => {
+  await as('service_role');
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    const { rows } = await db.query('select public.submit_suggestion($1,$2,$3) as aceito',
+      ['sugestoes-teste', 'melhoria', 'Facilitar a busca por município.']);
+    expect(rows[0].aceito).toBe(attempt <= 5);
+  }
+  await as('anon');
+  await expect(db.query('select * from public.suggestions')).rejects.toThrow();
+  await as('authenticated', viewer);
+  const { rows } = await db.query('select topic, message from public.suggestions');
+  expect(rows).toHaveLength(5);
+  expect(rows[0]).toEqual({ topic: 'melhoria', message: 'Facilitar a busca por município.' });
 });

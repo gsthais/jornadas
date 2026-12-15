@@ -452,12 +452,6 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
 .tour-checklist li::before { content: "✓"; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; flex-shrink: 0; background: #54765b; color: white; border-radius: 50%; }
 .tour-demo-meter { background: #afc9add0; height: 7px; border-radius: 99px; overflow: hidden; }
 .tour-demo-meter span { display: block; width: 100%; height: 100%; background: #edf5dc; transform-origin: left; }
-.tour-orbits { display: grid; place-items: center; min-height: 220px; }
-.tour-orbits span, .tour-orbits strong { grid-area: 1 / 1; border-radius: 50%; }
-.tour-orbits span { width: 12rem; max-width: 82%; aspect-ratio: 1; border: 1px solid #a9c1aa; }
-.tour-orbits span + span { width: 9.4rem; }
-.tour-orbits strong { display: grid; place-items: center; width: 6.5rem; height: 6.5rem; background: #edf1df; color: var(--forest); }
-.tour-orbits strong svg { width: 36px; height: 36px; }
 .tour-controls { padding: .7rem 1.15rem 1rem; }
 .tour-controls progress { width: 100%; height: .62rem; accent-color: var(--forest); }
 .tour-controls-row { margin-top: .55rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem; }
@@ -469,7 +463,6 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   @keyframes tour-cursor-move { 0% { opacity: 0; transform: translate(90px, 45px); } 40% { opacity: 1; } 75% { transform: translate(0, 0) scale(1); } 88% { transform: translate(0, 0) scale(.72); } 100% { opacity: 1; transform: translate(0, 0) scale(1); } }
   @keyframes tour-check { 0% { transform: scale(0); } 72% { transform: scale(1.22); } to { transform: scale(1); } }
   @keyframes tour-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes tour-orbit { 0% { opacity: 0; scale: .2; } 26% { opacity: 1; } 100% { opacity: 0; scale: 1.45; } }
   .tour-scene .tour-copy { animation: tour-title-in .62s cubic-bezier(.16,.8,.25,1) both; }
   .tour-search-box strong { animation: tour-type .85s .38s steps(11, end) both; }
   .tour-result { animation: tour-card-in .6s 1.22s cubic-bezier(.2,.75,.25,1) both; }
@@ -479,17 +472,10 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   .tour-checklist li:nth-child(2)::before { animation-delay: 1.53s; }
   .tour-checklist li:nth-child(3)::before { animation-delay: 2.4s; }
   .tour-demo-meter span { animation: tour-fill 2.4s .65s steps(3,end) both; }
-  .tour-orbits span { animation: tour-orbit 2.15s .35s ease-out 2 both; }
-  .tour-orbits span + span { animation-delay: .8s; }
-  .tour-orbits strong { animation: tour-check .74s .25s cubic-bezier(.17,.83,.3,1) both; }
   .tour-stage[data-playing=false] *, .tour-stage[data-playing=false] *::before { animation-play-state: paused; }
 }
 @media (max-width: 650px) {
   .tour-scene { grid-template-columns: 1fr; min-height: 0; }
-  .tour-orbits { min-height: 140px; }
-  .tour-orbits span { width: 7.2rem; }
-  .tour-orbits span + span { width: 6rem; }
-  .tour-orbits strong { width: 4.7rem; height: 4.7rem; }
   .tour-controls button { padding: .35rem .55rem; font-size: .78rem; }
 }
 
@@ -559,3 +545,49 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   .route-playing li:nth-child(3) .hero-route-node { animation-delay: 4.05s; }
 }
 @media (prefers-reduced-motion: reduce) { #replay-hero-route { display: none; } }
+
+.journey-illustration {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: clamp(1.1rem, 4vw, 3.8rem) clamp(1rem, 4vw, 4rem) 5.5rem;
+  overflow: hidden;
+  border-radius: 2.3rem;
+  background: radial-gradient(circle at 77% 15%, #f8edd2, #dce6c9 62%, #a3bea3);
+  color: var(--forest);
+}
+.journey-browser {
+  overflow: hidden;
+  border: 1px solid #95aa91;
+  border-radius: .9rem;
+  background: #fff;
+  color: var(--forest);
+  box-shadow: 0 14px 30px #183b2b33;
+}
+.journey-browser img { display: block; width: 100%; height: auto; }
+.browser-address { display: flex; gap: .75rem; align-items: center; padding: .65rem .85rem; background: #edf1e6; font-size: .72rem; }
+.browser-address span[aria-hidden] { color: #58755b; font-size: .6rem; }
+.browser-content { display: grid; justify-items: start; gap: .55rem; padding: .8rem 1rem 1rem; }
+.browser-content strong { font: 400 clamp(1.1rem, 2vw, 1.75rem)/1.08 var(--serif); }
+.illustration-cta { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .6rem; border-radius: .4rem; color: #fff; background: #0b696d; font-size: .75rem; font-weight: 750; }
+.journey-note { position: relative; justify-self: end; display: flex; align-items: center; gap: .65rem; max-width: 95%; margin: -.5rem -.5rem 0 0; padding: .6rem .75rem; border-radius: .7rem; background: #f8f5eb; box-shadow: 0 6px 20px #183b2b29; }
+.journey-note div { display: grid; gap: .15rem; }
+.journey-note strong { font-size: .83rem; }
+.journey-note div span { font-size: .71rem; }
+.tour-official .tour-pointer { top: auto; right: 9%; bottom: 8%; }
+.suggestion-panel { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(1rem, 5vw, 5rem); margin-block: 2rem 3rem; padding: clamp(1.2rem, 4vw, 3rem); border: 1px solid #c9d7cb; border-radius: 1.4rem; background: #e5ecdf; color: var(--forest); }
+.suggestion-intro h2 { margin: 0 0 .8rem; font: 400 clamp(2rem, 4.3vw, 3.7rem)/1 var(--serif); }
+.suggestion-intro p { max-width: 35ch; line-height: 1.55; }
+.suggestion-intro a { display: inline-flex; align-items: center; gap: .35rem; color: inherit; text-underline-offset: .2em; }
+#suggestion-form { display: grid; gap: .5rem; min-width: 0; }
+#suggestion-form label { font-size: .88rem; font-weight: 750; }
+#suggestion-form :is(select,textarea) { width: 100%; min-height: 44px; padding: .65rem; border: 1px solid #9aaf9e; border-radius: .55rem; color: var(--forest); background: #fffdf7; font: inherit; }
+#suggestion-form textarea { resize: vertical; }
+#suggestion-hint, #suggestion-status { margin: 0; font-size: .82rem; }
+#suggestion-status:empty { display: none; }
+.suggestion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+#suggestion-copy { min-height: 44px; padding: .3rem .6rem; color: inherit; background: transparent; text-decoration: underline; }
+@media (max-width: 680px) {
+  .journey-illustration { height: 315px; padding-bottom: 5.3rem; }
+  .suggestion-panel { grid-template-columns: 1fr; }
+}

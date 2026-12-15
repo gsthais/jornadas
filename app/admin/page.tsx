@@ -14,10 +14,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     redirect(account?.data.user ? '/admin/entrar?acesso=1' : '/admin/entrar');
   }
   const filters = period(await searchParams);
-  const [{ data: inventory, error }, { data: feedback, error: feedbackError }, metrics] = await Promise.all([
+  const [{ data: inventory, error }, { data: feedback, error: feedbackError }, metrics, { data: suggestions, error: suggestionsError }] = await Promise.all([
     actor.db.rpc('content_inventory'),
     actor.db.from('feedback').select('id,slug,rating,reason,step,comment,created_at').order('created_at', { ascending: false }).limit(100),
     report(actor.db, filters),
+    actor.db.from('suggestions').select('id,topic,message,created_at').order('created_at', { ascending: false }).limit(100),
   ]);
   const reportingURL = new URLSearchParams({ inicio: filters.inicio, fim: filters.fim, jornada: filters.jornada });
   const ratings = metrics.data?.filter(item => item.tipo === 'avaliacao') || [];
@@ -66,6 +67,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           {feedback.map(row => <tr key={row.id}><td>{row.slug}</td><td>{row.rating === 'nao' ? 'Não' : row.rating}</td><td>{row.reason || '—'}</td><td>{row.step || '—'}</td><td>{row.comment || '—'}</td></tr>)}
         </tbody></table></div>
       </> : <p>Ainda não há avaliações registradas.</p>}
+    </section>
+    <section className="panel">
+      <h2>Sugestões do catálogo</h2>
+      {suggestionsError ? <p role="alert">Não foi possível consultar as sugestões.</p> : suggestions?.length ? (
+        <div className="table-wrap"><table><thead><tr><th>Assunto</th><th>Sugestão</th></tr></thead><tbody>
+          {suggestions.map(row => <tr key={row.id}><td>{{ 'nova-jornada': 'Nova jornada', correcao: 'Correção', melhoria: 'Melhoria no guia', outro: 'Outro assunto' }[row.topic as string] || row.topic}</td><td>{row.message}</td></tr>)}
+        </tbody></table></div>
+      ) : <p>Ainda não há sugestões registradas.</p>}
     </section>
   </>;
 }

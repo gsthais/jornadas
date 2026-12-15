@@ -129,7 +129,7 @@ test('troca o destaque por teclado, seleção direta e gesto sem abrir o link', 
 
 test('demonstração pausa, muda de cena e mantém a navegação acessível', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Ver o guia em ação' }).click();
+  await page.getByRole('button', { name: 'Assistir à demonstração' }).click();
   const tour = page.getByRole('dialog', { name: 'O guia em ação' });
   await expect(tour.getByRole('heading', { name: 'Encontre o serviço' })).toBeVisible();
   await tour.getByRole('button', { name: 'Pausar' }).click();
@@ -137,11 +137,11 @@ test('demonstração pausa, muda de cena e mantém a navegação acessível', as
   await tour.getByRole('button', { name: 'Próxima' }).click();
   await expect(tour.getByRole('heading', { name: 'Abra a sua jornada' })).toBeVisible();
   await tour.getByRole('button', { name: 'Próxima' }).click();
-  await expect(tour.getByRole('link', { name: 'Abrir jornada de agendamento' })).toHaveAttribute('href', '/jornadas/agendar-servicos-ago');
+  await expect(tour.getByRole('link', { name: 'Abrir jornada de agendamento' })).toHaveAttribute('href', '/jornadas/agendar-vapt-vupt');
   await page.keyboard.press('Escape');
   await expect(tour).not.toBeVisible();
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.getByRole('button', { name: 'Ver o guia em ação' }).click();
+  await page.getByRole('button', { name: 'Assistir à demonstração' }).click();
   await expect(tour.getByRole('button', { name: 'Reproduzir' })).toBeVisible();
 });
 
@@ -159,4 +159,25 @@ test('o percurso animado aparece na abertura e pode ser repetido', async ({ page
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(track).toHaveCSS('animation-name', 'none');
   await expect(route.getByRole('listitem')).toHaveCount(3);
+});
+
+test('mostra confirmação e mantém o texto quando o envio de sugestão falha', async ({ page }) => {
+  await page.goto('/');
+  const form = page.locator('#suggestion-form');
+  const message = form.getByLabel('Sua sugestão');
+  await page.route('**/api/sugestoes', route => route.fulfill({
+    status: 503,
+    json: { erro: 'Envio direto indisponível. Você pode encaminhar sua sugestão pela Ouvidoria.' },
+  }), { times: 1 });
+  const example = 'Podem criar uma jornada para consultar atendimentos?';
+  await message.fill(example);
+  await form.getByRole('button', { name: 'Enviar sugestão' }).click();
+  await expect(form.getByRole('status')).toContainText('Envio direto indisponível');
+  await expect(message).toHaveValue(example);
+  await expect(form.getByRole('button', { name: 'Copiar texto' })).toBeVisible();
+
+  await page.route('**/api/sugestoes', route => route.fulfill({ json: { enviado: true } }));
+  await form.getByRole('button', { name: 'Enviar sugestão' }).click();
+  await expect(form.getByRole('status')).toContainText('Sugestão enviada');
+  await expect(message).toHaveValue('');
 });

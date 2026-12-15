@@ -12,7 +12,7 @@
   const progress = document.getElementById('tour-progress');
   const position = document.getElementById('tour-position');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const sceneDuration = 5000;
+  const sceneDuration = 8000;
   const duration = scenes.length * sceneDuration;
 
   let scene = -1;

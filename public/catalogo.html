@@ -13,6 +13,7 @@
   <script defer src="/catalogo.js"></script>
   <script defer src="/assistente.js"></script>
   <script defer src="/demonstracao.js"></script>
+  <script defer src="/sugestoes.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#jornadas">Ir para as jornadas</a>
@@ -43,13 +44,27 @@
           <div class="hero-actions">
             <a class="pill dark" href="#jornadas">Explorar jornadas <span data-icon="arrow-right"></span></a>
             <button class="tour-trigger" id="open-tour" type="button" aria-haspopup="dialog">
-              <span aria-hidden="true">▶</span> Ver o guia em ação
+              <span aria-hidden="true">▶</span> Assistir à demonstração
             </button>
           </div>
         </div>
         <figure class="hero-artwork">
           <span class="photo-layer" aria-hidden="true"></span>
-          <img class="hero-photo" src="/assets/atendimento-digital.webp" width="1300" height="867" alt="Pessoas consultando um celular e uma orientação impressa" fetchpriority="high" />
+          <div class="hero-photo journey-illustration">
+            <div class="journey-browser">
+              <div class="browser-address"><span aria-hidden="true">● ● ●</span><span>go.gov.br/expresso</span></div>
+              <img src="/assets/portal-expresso-cabecalho.webp" width="1100" height="136" alt="Cabeçalho oficial do Portal Expresso" fetchpriority="high" />
+              <div class="browser-content">
+                <span data-icon="calendar"></span>
+                <strong>Agendar atendimento no Vapt Vupt</strong>
+                <span class="illustration-cta">Acessar serviço <span data-icon="external"></span></span>
+              </div>
+            </div>
+            <div class="journey-note">
+              <span data-icon="book-open"></span>
+              <div><strong>Jornada do usuário</strong><span>Escolha a unidade, a data e o horário.</span></div>
+            </div>
+          </div>
           <div class="hero-route route-playing" id="hero-route">
             <div class="hero-route-top">
               <strong>Do início ao serviço</strong>
@@ -130,6 +145,28 @@
         <li data-goal="6"><strong>Guia em dia</strong><span>Leia 6 jornadas</span></li>
       </ul>
     </details>
+    <section class="suggestion-panel container" aria-labelledby="suggestion-title">
+      <div class="suggestion-intro">
+        <h2 id="suggestion-title">O que podemos melhorar?</h2>
+        <p>Sugira uma nova jornada, indique uma informação que precisa de correção ou conte o que facilitaria o uso do guia.</p>
+        <a id="suggestion-channel" href="https://www.go.gov.br/servicos-digitais/cge/nova-ouvidoria/nova-manifestacao" target="_blank" rel="noopener noreferrer">Enviar pela Ouvidoria de Goiás <span data-icon="external"></span></a>
+      </div>
+      <form id="suggestion-form" action="/api/sugestoes" method="post">
+        <label for="suggestion-topic">Assunto</label>
+        <select id="suggestion-topic" name="topic">
+          <option value="nova-jornada">Sugerir uma nova jornada</option>
+          <option value="correcao">Corrigir uma informação</option>
+          <option value="melhoria">Melhorar o guia</option>
+          <option value="outro">Outro assunto</option>
+        </select>
+        <label for="suggestion-message">Sua sugestão</label>
+        <textarea id="suggestion-message" name="message" rows="4" minlength="10" maxlength="500" aria-describedby="suggestion-hint" required></textarea>
+        <p id="suggestion-hint">Até 500 caracteres. Evite CPF, senhas ou outros dados pessoais.</p>
+        <div hidden><input name="website" tabindex="-1" autocomplete="off" /></div>
+        <div class="suggestion-actions"><button type="submit" class="pill dark">Enviar sugestão <span data-icon="arrow-right"></span></button><button type="button" id="suggestion-copy" hidden>Copiar texto</button></div>
+        <p id="suggestion-status" role="status"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -144,35 +181,39 @@
 
   <dialog id="guide-tour" aria-labelledby="tour-title">
     <header class="tour-header">
-      <div><h2 id="tour-title">O guia em ação</h2><p>Da busca ao serviço oficial, em três cenas.</p></div>
+      <div><h2 id="tour-title">O guia em ação</h2><p>Veja como agendar no Vapt Vupt, da busca até o Portal Expresso.</p></div>
       <form method="dialog"><button type="submit" aria-label="Fechar demonstração">×</button></form>
     </header>
     <div class="tour-stage" id="tour-stage" data-playing="false">
       <section class="tour-scene tour-search" aria-labelledby="tour-search-title">
-        <div class="tour-copy"><h3 id="tour-search-title">Encontre o serviço</h3><p>Digite o nome do que você precisa na busca do catálogo.</p></div>
+        <div class="tour-copy"><h3 id="tour-search-title">Encontre o serviço</h3><p>Digite “Vapt Vupt” no catálogo e abra a jornada de atendimento presencial.</p></div>
         <div class="tour-visual" aria-hidden="true">
-          <div class="tour-search-box"><span data-icon="search"></span><strong>Agendamento</strong></div>
-          <div class="tour-result"><span data-icon="arrow-right"></span><strong>Agendar serviços pelo AGO</strong></div>
-          <div class="tour-result second"><span data-icon="arrow-right"></span><strong>Agendar atendimento no Vapt Vupt</strong></div>
+          <div class="tour-search-box"><span data-icon="search"></span><strong>Vapt Vupt</strong></div>
+          <div class="tour-result"><span data-icon="arrow-right"></span><strong>Agendar atendimento no Vapt Vupt</strong></div>
           <span class="tour-pointer" data-icon="arrow-up"></span>
         </div>
       </section>
       <section class="tour-scene tour-steps" aria-labelledby="tour-steps-title" hidden>
-        <div class="tour-copy"><h3 id="tour-steps-title">Abra a sua jornada</h3><p>Veja a orientação e marque o que já leu. Seu progresso fica neste navegador.</p></div>
+        <div class="tour-copy"><h3 id="tour-steps-title">Abra a sua jornada</h3><p>Veja o que fazer antes de abrir o serviço. Nesta jornada, você pode entrar com gov.br, ID Goiás ou sem login.</p></div>
         <div class="tour-visual" aria-hidden="true">
-          <ol class="tour-checklist"><li>Entre no portal</li><li>Escolha como entrar</li><li>Inicie o agendamento</li></ol>
+          <ol class="tour-checklist"><li>Escolha como entrar</li><li>Selecione unidade, data e horário</li><li>Confira e conclua o agendamento</li></ol>
           <div class="tour-demo-meter"><span></span></div>
         </div>
       </section>
       <section class="tour-scene tour-official" aria-labelledby="tour-official-title" hidden>
-        <div class="tour-copy"><h3 id="tour-official-title">Siga para o canal oficial</h3><p>A orientação termina com um link direto para o serviço.</p><a class="pill dark" href="/jornadas/agendar-servicos-ago">Abrir jornada de agendamento <span data-icon="arrow-right"></span></a></div>
+        <div class="tour-copy"><h3 id="tour-official-title">Siga para o canal oficial</h3><p>Na jornada, clique em “Acessar serviço oficial”. No Portal Expresso, use “Acessar” para iniciar o agendamento.</p><a class="pill dark" href="/jornadas/agendar-vapt-vupt">Abrir jornada de agendamento <span data-icon="arrow-right"></span></a></div>
         <div class="tour-visual" aria-hidden="true">
-          <div class="tour-orbits"><span></span><span></span><strong data-icon="external"></strong></div>
+          <div class="journey-browser tour-portal">
+            <div class="browser-address"><span>go.gov.br</span></div>
+            <img src="/assets/portal-expresso-cabecalho.webp" width="1100" height="136" alt="" />
+            <div class="browser-content"><strong>Agendar atendimento no Vapt Vupt</strong><span class="illustration-cta">Acessar <span data-icon="external"></span></span></div>
+          </div>
+          <span class="tour-pointer" data-icon="arrow-up"></span>
         </div>
       </section>
     </div>
     <footer class="tour-controls">
-      <progress id="tour-progress" max="15000" value="0" aria-label="Progresso da demonstração"></progress>
+      <progress id="tour-progress" max="24000" value="0" aria-label="Progresso da demonstração"></progress>
       <div class="tour-controls-row">
         <button type="button" id="tour-previous">Anterior</button>
         <button type="button" id="tour-play">Pausar</button>
