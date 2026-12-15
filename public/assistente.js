@@ -89,6 +89,7 @@
   let currentId;
   let pending = false;
   let clarification;
+  const history = [];
 
   function append(tag, value, parent, className) {
     const element = document.createElement(tag);
@@ -110,10 +111,10 @@
         append('p', step.text, li);
       }
     }
-    if (result.source) {
+    for (const source of (result.sources || (result.source ? [result.source] : []))) {
       const links = append('div', '', bubble, 'assistant-links');
-      append('a', 'Ver jornada: ' + result.source.title, links).href = result.source.href;
-      if (result.source.official) append('a', 'Abrir canal oficial ↗', links).href = result.source.official;
+      append('a', 'Ver jornada: ' + source.title, links).href = source.href;
+      if (source.official) append('a', 'Abrir canal oficial ↗', links).href = source.official;
     }
     if (result.choices) {
       clarification = { question, choices: result.choices };
@@ -125,6 +126,22 @@
       });
     }
     return bubble;
+  }
+
+  async function askModel(question) {
+    try {
+      const response = await fetch('/api/assistente', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, history }),
+        signal: AbortSignal.timeout(17_000),
+      });
+      if (!response.ok) return null;
+      const result = await response.json();
+      return result.mode === 'ai' && typeof result.text === 'string' ? result : null;
+    } catch {
+      return null;
+    }
   }
 
   async function ask(question, choiceId, previousQuestion) {
@@ -144,6 +161,14 @@
     log.scrollTop = log.scrollHeight;
     let bubble;
     try {
+      const prompt = choiceId ? (previousQuestion + ' — ' + value).slice(0, 350) : value;
+      const resultFromModel = await askModel(prompt);
+      if (resultFromModel) {
+        bubble = reply(resultFromModel, prompt);
+        history.push({ question: prompt, answer: resultFromModel.text.slice(0, 1500) });
+        if (history.length > 4) history.shift();
+        return;
+      }
       if (!journeys) {
         const response = await fetch('/api/catalogo');
         if (!response.ok) throw Error('Catálogo indisponível');
@@ -155,6 +180,7 @@
         ? answer(previousQuestion || value, journeys.filter(item => item.id === choiceId), choiceId)
         : answer(value, journeys, currentId);
       bubble = reply(result, previousQuestion || value);
+      append('p', 'Resposta do catálogo. A IA está temporariamente indisponível.', bubble, 'assistant-privacy');
     } catch {
       bubble = reply({ text: 'Não consegui carregar as jornadas agora. Tente enviar a pergunta novamente.' });
     } finally {
