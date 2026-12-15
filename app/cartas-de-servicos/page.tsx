@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { published } from '../../lib/conteudo';
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: 'Cartas de serviços' };
+export const metadata: Metadata = { title: 'Carta de serviços' };
 
 export default async function Cartas() {
   const { cards, journeys } = await published();
   return <>
-    <h1>Cartas de serviços</h1>
+    <h1>Carta de serviços</h1>
     {cards.length ? cards.map(card => <article className="panel" key={card.id} id={card.id}>
       <h2>{card.titulo}</h2><p>{card.descricao}</p>
       {card.detalhes && <p style={{ whiteSpace: 'pre-line' }}>{card.detalhes}</p>}
