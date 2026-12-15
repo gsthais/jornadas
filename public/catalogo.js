@@ -265,26 +265,6 @@ spotlightImageLink.addEventListener('click', event => {
   if (event.detail && performance.now() - swipeTime < 450) event.preventDefault();
 });
 
-const artwork = document.querySelector('.hero-artwork');
-artwork.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
-  const bounds = artwork.getBoundingClientRect();
-  artwork.style.setProperty('--art-x', ((event.clientX - bounds.left) / bounds.width - .5) * 23 + 'px');
-  artwork.style.setProperty('--art-y', ((event.clientY - bounds.top) / bounds.height - .5) * 18 + 'px');
-});
-artwork.addEventListener('pointerleave', () => {
-  artwork.style.removeProperty('--art-x');
-  artwork.style.removeProperty('--art-y');
-});
-
-const heroRoute = $('hero-route');
-$('replay-hero-route').addEventListener('click', () => {
-  if (reduceMotion.matches) return;
-  heroRoute.classList.remove('route-playing');
-  void heroRoute.offsetWidth;
-  heroRoute.classList.add('route-playing');
-});
-
 putIcons();
 const catalogStatus = $('catalog-status');
 async function loadCatalog() {

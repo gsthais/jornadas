@@ -7,4 +7,4 @@
 
 - `portal-expresso-cabecalho.webp` — recorte do cabeçalho do Portal Expresso, Governo de Goiás. [www.go.gov.br/expresso](https://www.go.gov.br/expresso)
 
-- `video-expresso.mp4` — personagens ilustrados para o guia, com narração sintética em português e recorte do cabeçalho do Portal Expresso.
+- `curta-portal-expresso.mp4` — animação original com personagens ilustrados e recorte do cabeçalho do Portal Expresso.

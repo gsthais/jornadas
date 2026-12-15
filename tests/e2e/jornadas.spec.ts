@@ -127,35 +127,19 @@ test('troca o destaque por teclado, seleção direta e gesto sem abrir o link', 
   await expect(page.locator('.journey-card').first()).toHaveCSS('animation-name', 'none');
 });
 
-test('vídeo da jornada tem controles, legendas e transcrição', async ({ page }) => {
+test('curta mudo roda em loop na abertura e pode ser pausado', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Assistir à demonstração' }).click();
-  const tour = page.getByRole('dialog', { name: 'O guia em ação' });
-  const video = tour.locator('video');
+  const video = page.locator('#hero-film');
   await expect(video).toBeVisible();
-  await expect(video).toHaveAttribute('controls', '');
-  await expect(video.locator('track')).toHaveAttribute('srclang', 'pt-BR');
-  await tour.getByText('Ler transcrição').click();
-  await expect(tour.getByText(/Quando o Portal Expresso abrir/)).toBeVisible();
-  await expect(tour.getByRole('link', { name: 'Abrir jornada de agendamento' })).toHaveAttribute('href', '/jornadas/agendar-vapt-vupt');
-  await page.keyboard.press('Escape');
-  await expect(tour).not.toBeVisible();
-});
+  await expect(video).toHaveAttribute('loop', '');
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Pausar', exact: true }).click();
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
 
-test('o percurso animado aparece na abertura e pode ser repetido', async ({ page }) => {
-  await page.goto('/');
-  const route = page.locator('#hero-route');
-  const track = route.locator('.hero-route-track > span');
-  await expect(route.getByRole('listitem')).toHaveText(['Buscar', 'Ler', 'Acessar']);
-  await expect(track).toHaveCSS('animation-name', 'route-draw');
-  await track.evaluate(async element => {
-    await Promise.all(element.getAnimations().map(animation => animation.finished));
-  });
-  await page.getByRole('button', { name: 'Repetir animação dos três passos' }).click();
-  await expect.poll(() => track.evaluate(element => element.getAnimations()[0]?.playState)).toBe('running');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(track).toHaveCSS('animation-name', 'none');
-  await expect(route.getByRole('listitem')).toHaveCount(3);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Reproduzir', exact: true })).toBeVisible();
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
 });
 
 test('mostra confirmação e mantém o texto quando o envio de sugestão falha', async ({ page }) => {
