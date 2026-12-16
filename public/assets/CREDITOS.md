@@ -7,4 +7,4 @@
 
 - `portal-expresso-cabecalho.webp` — recorte do cabeçalho do Portal Expresso, Governo de Goiás. [www.go.gov.br/expresso](https://www.go.gov.br/expresso)
 
-- `curta-portal-expresso.mp4` — animação original com personagens ilustrados e recorte do cabeçalho do Portal Expresso.
+- `curta-portal-expresso.mp4` — filmagem licenciada pelo Mixkit e montada com capturas reais do Portal Expresso. [Filmagem original](https://mixkit.co/free-stock-video/in-the-comfort-of-the-couch-a-young-woman-uses-100060/) · [Licença](https://mixkit.co/license/#videoFree)
