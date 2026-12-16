@@ -170,7 +170,7 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--forest);
+  background: radial-gradient(ellipse at 86% 30%, #285446, transparent 62%), var(--forest);
   border-radius: 1.55rem;
   min-height: 0;
   padding: clamp(1.35rem, 3.5vw, 3.5rem);
@@ -402,10 +402,10 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   padding: 0;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #e7e9d93d;
-  border-radius: 1.5rem;
-  background: #edf1e4;
-  box-shadow: 0 1rem 2rem #0a251b45;
+  border: 1px solid #e7e9d950;
+  border-radius: clamp(.95rem, 2vw, 1.55rem);
+  background: #e5e9db;
+  box-shadow: 0 .9rem 2rem #0a251b38;
 }
 #hero-film {
   display: block;
@@ -413,38 +413,35 @@ svg { width: 19px; height: 19px; vertical-align: middle; }
   height: auto;
   background: #e5e9db;
 }
-.hero-film-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  padding: .65rem clamp(.8rem, 2vw, 1.4rem);
-  color: var(--forest);
-}
-.hero-film-details {
-  display: grid;
-  gap: .18rem;
-}
-.hero-film-details > span {
-  font: italic 400 clamp(1.15rem, 2.1vw, 1.6rem)/1.1 var(--serif);
-}
-.hero-film-details a {
-  font-size: .82rem;
-  font-weight: 700;
-  text-decoration-thickness: 1px;
-}
-.hero-film-details a svg { width: 15px; height: 15px; }
 #hero-film-toggle {
-  min-height: 44px;
-  padding: .35rem .75rem;
-  border: 1px solid #284c3f4d;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font-size: .8rem;
-  font-weight: 750;
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #103a31ed;
+  color: #fff;
 }
-#hero-film-toggle:hover { background: #dce6d5; }
+#hero-film-toggle:hover { background: #1f5447; }
+#hero-film-toggle:focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px #103a31; }
+#hero-film-toggle::before {
+  content: "";
+  width: 13px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#hero-film-toggle[data-state="playing"]::before {
+  width: 12px;
+  background: transparent;
+  border-inline: 4px solid currentColor;
+  clip-path: none;
+}
 
 .suggestion-panel { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(1rem, 5vw, 5rem); margin-block: 2rem 3rem; padding: clamp(1.2rem, 4vw, 3rem); border: 1px solid #c9d7cb; border-radius: 1.4rem; background: #e5ecdf; color: var(--forest); }
 .suggestion-intro h2 { margin: 0 0 .8rem; font: 400 clamp(2rem, 4.3vw, 3.7rem)/1 var(--serif); }

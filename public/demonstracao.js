@@ -1,12 +1,11 @@
 (() => {
   const video = document.getElementById('hero-film');
   const toggle = document.getElementById('hero-film-toggle');
-  const [icon, label] = toggle.children;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   function updateButton() {
-    icon.textContent = video.paused ? '▶' : 'Ⅱ';
-    label.textContent = video.paused ? 'Reproduzir' : 'Pausar';
+    toggle.dataset.state = video.paused ? 'paused' : 'playing';
+    toggle.setAttribute('aria-label', video.paused ? 'Reproduzir' : 'Pausar');
   }
 
   function play() {
